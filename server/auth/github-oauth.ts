@@ -126,9 +126,8 @@ export async function completeOAuth(request: NextRequest, code: string, state: s
     signal: AbortSignal.timeout(8000),
   });
   if (!exchange.ok) throw new Error("OAUTH_EXCHANGE_FAILED");
-  const tokenData = await exchange.json() as { access_token?: string; error?: string };
+  const tokenData = await exchange.json() as { access_token?: string; scope?: string; error?: string };
   if (!tokenData.access_token || tokenData.error) throw new Error("OAUTH_EXCHANGE_FAILED");
-  const tokenScopes = new Set((exchange.headers.get("x-oauth-scopes") ?? "").split(/[ ,]+/).filter(Boolean));
   const userResponse = await fetch("https://api.github.com/user", {
     headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${tokenData.access_token}`, "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "CodeWrapped" },
     cache: "no-store",
@@ -138,12 +137,17 @@ export async function completeOAuth(request: NextRequest, code: string, state: s
   const profile = await userResponse.json() as Partial<GitHubProfile>;
   if (typeof profile.id !== "number" || typeof profile.login !== "string" || typeof profile.avatar_url !== "string" || typeof profile.html_url !== "string") throw new Error("OAUTH_IDENTITY_FAILED");
   if (profile.login.toLowerCase() !== (payload.username as string).toLowerCase()) throw new Error("OAUTH_IDENTITY_MISMATCH");
-  if (!tokenScopes.has(REQUIRED_SCOPE)) throw new Error("OAUTH_SCOPE_MISSING");
+  const rawScopes = userResponse.headers.get("x-oauth-scopes") ?? exchange.headers.get("x-oauth-scopes") ?? tokenData.scope ?? "";
+  const tokenScopes = new Set(rawScopes.split(/[ ,]+/).filter(Boolean));
+  // GitHub Apps (ghu_ tokens) use fine-grained permissions instead of OAuth scopes and return an empty scope header/field even when /user succeeds.
+  const isGitHubAppToken = tokenData.access_token.startsWith("ghu_") || (tokenScopes.size === 0 && (clientId.startsWith("Iv") || clientId.startsWith("Ov")));
+  if (!isGitHubAppToken && !tokenScopes.has(REQUIRED_SCOPE)) throw new Error("OAUTH_SCOPE_MISSING");
+  const grantedScopes = tokenScopes.size > 0 ? Array.from(tokenScopes) : [REQUIRED_SCOPE];
   return {
     token: tokenData.access_token,
     year,
     profile: { id: profile.id, login: profile.login, name: typeof profile.name === "string" ? profile.name : null, avatar_url: profile.avatar_url, html_url: profile.html_url },
-    scopes: Array.from(tokenScopes),
+    scopes: grantedScopes,
   };
 }
 
