@@ -20,7 +20,7 @@ type GitHubProfile = {
 };
 
 function appUrl() {
-  const raw = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const raw = process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000";
   let url: URL;
   try { url = new URL(raw); } catch { throw new Error("APP_URL_INVALID"); }
   if (process.env.NODE_ENV === "production" && url.protocol !== "https:") throw new Error("APP_URL_MUST_USE_HTTPS");
@@ -28,14 +28,14 @@ function appUrl() {
 }
 
 function credentials() {
-  const clientId = process.env.GITHUB_CLIENT_ID;
-  const clientSecret = process.env.GITHUB_CLIENT_SECRET;
+  const clientId = process.env.GITHUB_CLIENT_ID?.trim();
+  const clientSecret = process.env.GITHUB_CLIENT_SECRET?.trim();
   if (!clientId || !clientSecret) throw new Error("GITHUB_OAUTH_NOT_CONFIGURED");
   return { clientId, clientSecret };
 }
 
 function deriveKey(context: string) {
-  const raw = process.env.TOKEN_ENCRYPTION_KEY;
+  const raw = process.env.TOKEN_ENCRYPTION_KEY?.trim();
   if (!raw) throw new Error("SESSION_KEY_NOT_CONFIGURED");
   const secret = Buffer.from(raw, "base64url");
   if (secret.byteLength !== 32) throw new Error("SESSION_KEY_INVALID");

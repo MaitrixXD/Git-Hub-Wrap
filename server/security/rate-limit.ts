@@ -22,8 +22,8 @@ function keyFor(scope: string, identity: string) {
 }
 
 async function redisCommand(command: string, ...args: string[]) {
-  const endpoint = process.env.SHARE_KV_REST_API_URL;
-  const token = process.env.SHARE_KV_REST_API_TOKEN;
+  const endpoint = process.env.SHARE_KV_REST_API_URL?.trim();
+  const token = process.env.SHARE_KV_REST_API_TOKEN?.trim();
   if (!endpoint || !token) throw new Error("RATE_LIMIT_STORE_NOT_CONFIGURED");
   const response = await fetch(`${endpoint.replace(/\/$/, "")}/${[command, ...args].map(encodeURIComponent).join("/")}`, {
     headers: { Authorization: `Bearer ${token}` },
@@ -51,7 +51,7 @@ function localLimit(key: string, limit: number, windowSeconds: number): LimitRes
 
 async function checkLimit(request: Request, scope: string, limit: number, windowSeconds: number, subject?: string): Promise<LimitResult> {
   const key = keyFor(scope, identifier(request, subject));
-  if (process.env.SHARE_KV_REST_API_URL && process.env.SHARE_KV_REST_API_TOKEN) {
+  if (process.env.SHARE_KV_REST_API_URL?.trim() && process.env.SHARE_KV_REST_API_TOKEN?.trim()) {
     try {
       const created = await redisCommand("set", key, "1", "ex", String(windowSeconds), "nx");
       const count = created === "OK" ? 1 : Number(await redisCommand("incr", key));

@@ -6,8 +6,8 @@ type Share = { id: string; ownerId: number; active: boolean; createdAt: string; 
 export type ShareListing = { id: string; year: number; createdAt: string; expiresAt: string | null; expired: boolean };
 type RedisResult = { result: unknown };
 
-const endpoint = process.env.SHARE_KV_REST_API_URL;
-const token = process.env.SHARE_KV_REST_API_TOKEN;
+const endpoint = process.env.SHARE_KV_REST_API_URL?.trim();
+const token = process.env.SHARE_KV_REST_API_TOKEN?.trim();
 const directory = process.env.CODEWRAPPED_DATA_DIR ?? (process.env.NODE_ENV === "development" ? ".data" : undefined);
 const SHARE_PREFIX = "codewrapped:share:";
 const OWNER_PREFIX = "codewrapped:owner-shares:";
