@@ -28,8 +28,8 @@ export function StoryExport({ year, refresh = false }: { year: number; refresh?:
   async function loadShareLinks() {
     try {
       const response = await fetch("/api/shares", { cache: "no-store" });
-      const body = await response.json() as { shares?: ShareLink[] };
-      if (!response.ok) throw new Error("Could not load saved share links.");
+      const body = await response.json() as { shares?: ShareLink[]; message?: string };
+      if (!response.ok) throw new Error(body.message || "Could not load saved share links.");
       setShareLinks(body.shares ?? []);
       setShareListError("");
     } catch (reason) {
@@ -186,10 +186,12 @@ export function StoryExport({ year, refresh = false }: { year: number; refresh?:
         </div>
         <section className="share-panel" aria-labelledby="share-title">
           <h2 id="share-title">Share recap</h2>
+          <p>Create a public, read-only story page at this site’s <code>/share/…</code> address. Anyone with the link can view the recap until it expires or you revoke it.</p>
           {share ? <>
-            <label htmlFor="share-url">Anyone with this link can view. You can revoke it anytime.</label>
+            <label htmlFor="share-url">Your public share link</label>
             <input id="share-url" className="text-input" readOnly value={share}/>
             <div className="share-panel__actions">
+              <a className="button button--secondary" href={share} target="_blank" rel="noreferrer">Open shared story ↗</a>
               <button className="button button--secondary" onClick={copy}>Copy link</button>
               <button className="button button--secondary" onClick={shareRecap}>Share recap</button>
               <button className="button button--quiet" onClick={() => void revoke()} disabled={busy}>{busy ? "Revoking…" : "Revoke"}</button>

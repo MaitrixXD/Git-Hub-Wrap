@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const session = await getSessionFromCookies(request.cookies);
-  if (!session) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: "unauthorized", message: "Reconnect GitHub before creating a share link." }, { status: 401 });
   const limited = await enforceRateLimit(request, { scope: "share-create", subject: String(session.profile.id), limit: 10, windowSeconds: 3600 });
   if (limited) return limited;
 
@@ -37,10 +37,19 @@ export async function POST(request: NextRequest) {
     const id = await createShare(profile.id, story, expiryDays);
     return NextResponse.json({ id, url: `${request.nextUrl.origin}/share/${id}` }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    const unconfigured = error instanceof Error && error.message === "SHARE_STORE_NOT_CONFIGURED";
+    const code = error instanceof Error ? error.message : "";
+    const unconfigured = code === "SHARE_STORE_NOT_CONFIGURED";
+    const invalidConfiguration = code === "REDIS_REST_CONFIGURATION_INCOMPLETE" || code === "REDIS_REST_CONFIGURATION_INVALID";
+    const storageUnavailable = code === "REDIS_REST_UNAVAILABLE";
     return NextResponse.json({
-      error: unconfigured ? "share_store_not_configured" : "share_create_failed",
-      message: unconfigured ? "Configure SHARE_KV_REST_API_URL and SHARE_KV_REST_API_TOKEN to enable share links on this deployment." : "The share link could not be created. Try again.",
-    }, { status: unconfigured ? 503 : 502, headers: { "Cache-Control": "no-store" } });
+      error: unconfigured ? "share_store_not_configured" : invalidConfiguration ? "share_store_configuration_invalid" : storageUnavailable ? "share_store_unavailable" : "share_create_failed",
+      message: unconfigured
+        ? "Share links need durable storage. Add SHARE_KV_REST_API_URL and SHARE_KV_REST_API_TOKEN to this deployment, then redeploy."
+        : invalidConfiguration
+          ? "The share storage settings are incomplete or invalid. Check the Redis REST URL and token, then redeploy."
+          : storageUnavailable
+            ? "The share storage service could not be reached. Check its URL, token, and service status, then try again."
+            : "The share link could not be created. Try again.",
+    }, { status: unconfigured || invalidConfiguration || storageUnavailable ? 503 : 502, headers: { "Cache-Control": "no-store" } });
   }
 }
