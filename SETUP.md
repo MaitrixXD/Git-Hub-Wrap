@@ -47,25 +47,8 @@ SHARE_KV_REST_API_URL=https://your-redis-rest-endpoint
 SHARE_KV_REST_API_TOKEN=your-private-token
 ```
 
-### Upstash + Vercel setup
-
-1. Sign in to the [Upstash Console](https://console.upstash.com/) and open **Redis**.
-2. Choose **Create Database**. Name it something like `codewrapped-staging` and choose a region near the Vercel function region you plan to use. The database can be dedicated to this app/environment.
-3. Open the new database's **Details** or **Connect** section, choose the **REST API** connection details, and copy the REST URL and standard REST token. The standard token is secret because it can read and write the database.
-4. In Vercel, open the CodeWrapped project → **Settings → Environment Variables**. Add:
-   - `SHARE_KV_REST_API_URL` = the Upstash REST URL
-   - `SHARE_KV_REST_API_TOKEN` = the Upstash standard REST token
-5. Apply both variables to **Preview** and, if Vercel offers branch targeting, select the `staging` branch. Add separate Production-scoped variables only when configuring production.
-6. Save the variables and redeploy the `staging` deployment. Vercel only provides changed environment variables to new deployments.
-
-This project calls Upstash's REST endpoint directly, so you do not need to install the Upstash SDK. The same Redis database backs two small data sets:
-
-- Share records: a story snapshot, owner ID, creation time, active state, and optional expiry. Share records are fetched by their random link ID; Redis expires records with a configured TTL.
-- Rate-limit counters: short-lived counters shared by Vercel instances so requests do not get separate per-instance limits.
-
-This is not a relational database, and it does not store a user's GitHub repository collection or OAuth token. Share records contain the recap story that the user explicitly chooses to publish by creating a share link. The local file fallback is for development only; using it across Vercel instances would make records inconsistent. If Redis is unavailable, rate limiting currently falls back to in-memory limits per instance; it is not deployment-wide during that outage.
-
-See [Upstash's Vercel integration guide](https://upstash.com/docs/redis/howto/vercelintegration) or [Redis REST API guide](https://upstash.com/docs/redis/features/restapi) for current dashboard steps and REST credentials.
+Do not use the local file store for a multi-instance deployment: each instance would have separate share records. Production sharing returns a configuration error until durable storage is configured.
+The configured Redis REST store also backs shared application rate-limit counters. Without it, limits fall back to a per-process in-memory store, which is suitable for local development but not a substitute for deployment-wide limits.
 
 ## Disconnect and delete data
 

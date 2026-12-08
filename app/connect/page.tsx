@@ -3,6 +3,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { sampleRecap } from "@/shared/fixtures/recap";
 import { ProfileConnect } from "@/components/connect/profile-connect";
 import { validateGitHubProfileUrl } from "@/server/auth/github-oauth";
+import { RevealFooter, RevealHeader, RevealSection } from "@/components/ui/reveal";
 
 export default async function ConnectPage({ searchParams }: { searchParams: Promise<{ profile?: string; error?: string; preview?:string; year?: string }> }) {
   const { profile, error,preview, year: yearParam } = await searchParams;
@@ -13,15 +14,15 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
 
   return (
     <PageShell>
-      <div className="workflow-header">
+      <RevealHeader className="workflow-header">
         <div className="workflow-header__inner">
           <Link className="brand" href="/" aria-label="CodeWrapped home"><span className="brand__mark" aria-hidden="true">&lt;/&gt;</span><span>CodeWrapped</span></Link>
           <nav className="workflow-steps" aria-label="Connection steps"><span>01 Profile</span><span aria-hidden="true">→</span><span aria-current="step">02 Connect</span><span aria-hidden="true">→</span><span>03 Your story</span></nav>
         </div>
-      </div>
+      </RevealHeader>
       <main className="workflow-main">
         <div className="connect-grid">
-          <section className="connect-intro" aria-labelledby="connect-title">
+          <RevealSection className="connect-intro" aria-labelledby="connect-title">
             <div>
               <p className="eyebrow">PROFILE // ACCOUNT PREVIEW</p>
               <h1 id="connect-title">We found your GitHub.</h1>
@@ -31,17 +32,17 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
               <div className="profile-identity__avatar"><img src={`https://github.com/${encodeURIComponent(username ?? "octocat")}.png?size=192`} alt="" /></div>
               <div><div className="profile-identity__name">{preview === "1" ? "Alex Morgan" : username ?? "GitHub profile"}</div><div className="profile-identity__login">@{username ?? "username"}</div><a className="profile-identity__link" href={username ? `https://github.com/${encodeURIComponent(username)}` : "https://github.com"} target="_blank" rel="noreferrer">github.com/{username ?? "username"} ↗</a></div>
             </div>
-          </section>
-          <section className="connect-permissions" aria-labelledby="permissions-title">
+          </RevealSection>
+          <RevealSection className="connect-permissions" aria-labelledby="permissions-title">
             <h2 id="permissions-title">Let’s get the complete picture.</h2>
             <ul className="permission-list"><li>Contribution history from your GitHub calendar.</li><li>Public repository statistics and current language totals.</li><li>Public pull requests, issues, and reviews where available.</li><li>No repository write permission is requested.</li></ul>
             <p className="connect-permissions__explain">CodeWrapped requests GitHub’s <code>read:user</code> scope for identity and contribution data. Repository details and languages are collected from public repositories; private repository metadata and source code are excluded. Some counts may be partial and are labeled in your recap.</p>
             {error && <p className="connect-error" role="alert">{errorMessage(error)}</p>}
             {username ? <ProfileConnect profile={username} year={year} /> : <p className="connect-error" role="alert">Add a valid GitHub profile URL on the homepage before connecting.</p>}
-          </section>
+          </RevealSection>
         </div>
       </main>
-      <footer className="workflow-footer"><span>READ-ONLY OAUTH // 2026</span><span>CODEWRAPPED.DEV</span></footer>
+      <RevealFooter className="workflow-footer"><span>READ-ONLY OAUTH // 2026</span><span>CODEWRAPPED.DEV</span></RevealFooter>
     </PageShell>
   );
 }

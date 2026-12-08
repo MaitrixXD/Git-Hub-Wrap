@@ -1,6 +1,7 @@
 import { PageShell } from "@/components/layout/page-shell";
 import { CollectionStatus } from "@/components/generation/collection-status";
 import { GenerationPreview } from "@/components/generation/generation-preview";
+import { RevealSection } from "@/components/ui/reveal";
 
 const stages = [
   "Gathering your GitHub activity.",
@@ -18,7 +19,7 @@ export default async function GeneratingPage({ searchParams }: { searchParams: P
   return (
     <PageShell>
       <main className="screen-main">
-        <section className="generation-panel" aria-labelledby="generation-title">
+        <RevealSection className="generation-panel" aria-labelledby="generation-title">
           <p className="eyebrow">RECAP SYNTHESIS // {connected === "1" ? "LIVE GITHUB DATA" : "CONNECT TO BEGIN"}</p>
           <h1 id="generation-title">We’re connecting the dots in your coding year.</h1>
           <p className="generation-panel__intro">{connected === "1" ? "GitHub is connected. We’re collecting your contribution calendar and public repository metadata." : "Connect your GitHub account to collect your activity and build a real recap."}</p>
@@ -28,7 +29,7 @@ export default async function GeneratingPage({ searchParams }: { searchParams: P
           </ol>
           {connected === "1" ? <CollectionStatus year={selectedYear} /> : <div className="generation-bottom"><span>Good things take a few commits.</span><Link href="/">Find your profile →</Link></div>}
           <div className="generation-bottom"><span>Good things take a few commits.</span><span>{connected === "1" ? "GITHUB COLLECTION // LIVE" : "WAITING FOR CONNECTION"}</span></div>
-        </section>
+        </RevealSection>
       </main>
     </PageShell>
   );

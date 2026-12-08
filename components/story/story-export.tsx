@@ -6,6 +6,7 @@ import type { AnalyticsReport } from "@/shared/types/analytics";
 import type { GeneratedStory } from "@/shared/types/story";
 import type { GitHubCollection } from "@/shared/types/github";
 import { PngDownload } from "@/components/story/png-download";
+import { RevealSection } from "@/components/ui/reveal";
 
 type Payload = { story: GeneratedStory; analytics: AnalyticsReport; data: GitHubCollection };
 type ExportFormat = "portrait" | "landscape" | "story";
@@ -165,7 +166,7 @@ export function StoryExport({ year, refresh = false }: { year: number; refresh?:
 
   return <main>
     <div className="poster-export">
-      <section className="poster-export__actions">
+      <RevealSection className="poster-export__actions">
         <p className="eyebrow">COLLECTIBLE EDITION // {payload.story.year}</p>
         <h1>Your year.<br/>Your code.<br/><span className="accent-lime">Your story.</span></h1>
         <p>Your {payload.story.year}{payload.story.year === new Date().getUTCFullYear() ? " so far" : ""} developer recap is ready.</p>
@@ -211,7 +212,7 @@ export function StoryExport({ year, refresh = false }: { year: number; refresh?:
             </div>
           </details>
         </section>
-      </section>
+      </RevealSection>
 
       <article className="poster-export__poster" id="live-poster" aria-label="Your CodeWrapped recap poster">
         <div className="poster-export__header">
@@ -226,10 +227,10 @@ export function StoryExport({ year, refresh = false }: { year: number; refresh?:
         <div className="poster-export__signature"><span><small>YOUR {payload.story.year} AWARD</small><strong>{award?.title ?? "Unavailable"}</strong></span><span>CODEWRAPPED.DEV</span></div>
       </article>
     </div>
-    <section className="story-collection">
+    <RevealSection className="story-collection">
       <p className="eyebrow">YOUR STORY SLIDES <span>// PNG DOWNLOADS</span></p>
       <div className="story-collection__items">{eligible.map((slide,index) => <article className="story-collection__item" key={slide.id}><span>{String(index+1).padStart(2,"0")}</span><span>{slide.headline}</span><PngDownload slide={slide} year={payload.story.year} slideIndex={index} slideCount={eligible.length} filename={`codewrapped-${payload.story.year}-${slide.id}.png`} label="Download PNG"/></article>)}</div>
-    </section>
+    </RevealSection>
   </main>;
 }
 

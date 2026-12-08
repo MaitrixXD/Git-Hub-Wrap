@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { RevealSection } from "@/components/ui/reveal";
 
 type CollectionResponse = {
   data?: {
@@ -43,11 +44,11 @@ export function CollectionStatus({ year }: { year: number }) {
 
   const entries = Object.entries(result.data?.coverage ?? {});
   const partialCount = entries.filter(([, value]) => value.state !== "complete").length;
-  return <section className="collection-status collection-status--done" aria-live="polite">
+  return <RevealSection className="collection-status collection-status--done" aria-live="polite">
     <div><strong>GitHub data collected for {result.data?.year}.</strong><span>{partialCount ? `${partialCount} data categories are partial or unavailable and will be labeled that way.` : "All requested data categories returned."}</span></div>
     <ul className="coverage-list" aria-label="GitHub data coverage">{entries.map(([key, value]) => <li key={key}><span>{key.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`)}</span><strong className={`coverage-${value.state}`}>{value.state}</strong></li>)}</ul>
     <div className="analytics-preview"><strong>Explainable rules preview</strong>{[result.analytics?.identity.developerPersonality, result.analytics?.identity.languagePersonality, result.analytics?.identity.developerAward].map((item, index) => <p key={index}>{item?.status === "available" && item.value ? <><b>{item.value.title}</b> — {item.value.evidence.join(" ")}</> : "Identity label unavailable with the returned data."}</p>)}</div>
     <small>{result.cache?.hit ? "Served from the five-minute server cache." : "Fresh GitHub request. Results are cached on this server for five minutes."} Only the contribution calendar and public repository metadata/languages were requested.</small>
     {complete && <a className="button button--primary" href={`/recap?year=${year}`}>Your story is ready — start recap →</a>}
-  </section>;
+  </RevealSection>;
 }

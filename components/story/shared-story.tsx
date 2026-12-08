@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import type { GeneratedStory } from "@/shared/types/story";
 import Link from "next/link";
 import { StoryContent } from "@/components/story/story-player";
+import { AnimatePresence } from "framer-motion";
+import { RevealHeader, RevealNav } from "@/components/ui/reveal";
 
 export function SharedStory({ id }: { id: string }) {
   const [story, setStory] = useState<GeneratedStory | null>(null);
@@ -44,15 +46,15 @@ export function SharedStory({ id }: { id: string }) {
 
   const slide = slides[index];
   return <main className="story-page">
-    <header className="story-topbar">
+    <RevealHeader className="story-topbar">
       <Link href="/" className="story-logo">CodeWrapped <span className="brand__year">// {story.year}</span></Link>
       <div className="story-progress" aria-label="Story progress">{slides.map((item, itemIndex) => <button key={item.id} aria-label={`Go to slide ${itemIndex + 1}`} aria-current={itemIndex === index ? "step" : undefined} className={itemIndex < index ? "is-complete" : ""} onClick={() => setIndex(itemIndex)} />)}</div>
       <span className="story-skip">SHARED RECAP</span>
-    </header>
-    <StoryContent slide={slide} index={index} count={slides.length} />
-    <nav className="story-controls" aria-label="Shared story navigation">
+    </RevealHeader>
+    <AnimatePresence mode="wait" initial={false}><StoryContent key={slide.id} slide={slide} index={index} count={slides.length} /></AnimatePresence>
+    <RevealNav className="story-controls" aria-label="Shared story navigation">
       <button className="button button--secondary" disabled={!index} onClick={() => move(-1)}>← Previous</button>
       <div className="story-controls__right"><button className="button button--primary" onClick={() => move(1)}>{index === slides.length - 1 ? "Replay story ↻" : "Next chapter →"}</button></div>
-    </nav>
+    </RevealNav>
   </main>;
 }

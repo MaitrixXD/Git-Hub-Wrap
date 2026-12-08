@@ -1,8 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 
 export function SiteHeader() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <header className="site-header">
+    <motion.header
+      className="site-header"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={shouldReduceMotion ? { duration: 0.01 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="site-header__inner">
         <Link className="brand" href="/" aria-label="CodeWrapped home">
           <span className="brand__mark" aria-hidden="true">&lt;/&gt;</span>
@@ -15,6 +25,6 @@ export function SiteHeader() {
           <span className="site-nav__status"><span /> READ-ONLY BY DESIGN</span>
         </nav>
       </div>
-    </header>
+    </motion.header>
   );
 }

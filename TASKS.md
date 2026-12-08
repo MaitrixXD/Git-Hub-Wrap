@@ -19,7 +19,6 @@ Legend: `[x]` complete, `[~]` in progress/partially implemented, `[ ]` remaining
 
 ## Phase 2 — Staging validation and release readiness
 
-- [x] Implement Upstash Redis REST storage for share records/owner indexes and shared rate-limit counters; provider credentials still need to be configured.
 - [blocked] Configure staging URL, GitHub OAuth app credentials/callback, encryption key, and Redis REST credentials.
 - [ ] Exercise profile lookup → OAuth → collection → recap → refresh → export → share → revoke → disconnect/delete.
 - [ ] Resolve live-flow failures and record verified coverage and limitations.
