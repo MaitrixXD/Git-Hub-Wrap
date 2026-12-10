@@ -176,7 +176,7 @@ function YearSummary({slide,index,shouldReduceMotion}:{slide:StorySlide;index:nu
   const swipe={onTouchStart:(event:React.TouchEvent<HTMLElement>)=>{event.currentTarget.dataset.touchStart=String(event.touches[0]?.clientX??0)},onTouchEnd:(event:React.TouchEvent<HTMLElement>)=>{const start=Number(event.currentTarget.dataset.touchStart??0);const delta=(event.changedTouches[0]?.clientX??start)-start;if(Math.abs(delta)>60)window.dispatchEvent(new KeyboardEvent("keydown",{key:delta<0?"ArrowRight":"ArrowLeft"}))}};
   const yearDays=contributionCalendarDayCount(year);
   return <motion.section ref={sectionRef} className="story-body story-body--year-summary" aria-live="off" data-volume-visible={visible?"true":"false"} {...slideMotion} {...swipe}>
-    <div className="year-summary__left"><p className="eyebrow">CHAPTER {String(index+1).padStart(2,"0")} // VOLUME</p><h1>{slide.headline}</h1><div className="year-summary__total"><strong className="year-summary__counter" style={{color:"var(--electric-lime)",fontFamily:"var(--font-display)",fontSize:"clamp(96px,8vw,128px)",fontWeight:700,lineHeight:.84,letterSpacing:"-.08em"}} aria-label={`${total.toLocaleString()} contributions`} aria-live="off"><span className="year-summary__counter-reserve" aria-hidden="true">{total.toLocaleString()}</span><span className="year-summary__counter-current" aria-hidden="true">{shownTotal.toLocaleString()}</span></strong><span>CONTRIBUTIONS</span></div><div className="year-summary__metrics">{metrics.map((metric,i)=>{const target=targets[i];const shown=shownMetrics[i]??0;return <div key={`${metric.label}-${i}`}><strong className="year-summary__stat-counter" aria-label={target===null?String(metric.value):target.toLocaleString()} aria-live="off"><span className="year-summary__counter-reserve" aria-hidden="true">{target===null?String(metric.value):target.toLocaleString()}</span><span className="year-summary__counter-current" aria-hidden="true">{target===null?String(metric.value):shown.toLocaleString()}</span></strong><span>{metric.label}</span></div>})}</div><p className="story-copy__body">{slide.narrative}</p></div>
+    <div className="year-summary__left"><p className="eyebrow">CHAPTER {String(index+1).padStart(2,"0")} // VOLUME</p><h1>{slide.headline}</h1><div className="year-summary__total"><strong className="year-summary__counter" aria-label={`${total.toLocaleString()} contributions`} aria-live="off"><span className="year-summary__counter-reserve" aria-hidden="true">{total.toLocaleString()}</span><span className="year-summary__counter-current" aria-hidden="true">{shownTotal.toLocaleString()}</span></strong><span>CONTRIBUTIONS</span></div><div className="year-summary__metrics">{metrics.map((metric,i)=>{const target=targets[i];const shown=shownMetrics[i]??0;return <div key={`${metric.label}-${i}`}><strong className="year-summary__stat-counter" aria-label={target===null?String(metric.value):target.toLocaleString()} aria-live="off"><span className="year-summary__counter-reserve" aria-hidden="true">{target===null?String(metric.value):target.toLocaleString()}</span><span className="year-summary__counter-current" aria-hidden="true">{target===null?String(metric.value):shown.toLocaleString()}</span></strong><span>{metric.label}</span></div>})}</div><p className="story-copy__body">{slide.narrative}</p></div>
     <aside className="year-summary__density"><header><span>CONTRIBUTION CALENDAR // {year}{data.yearToDate ? " SO FAR" : ""}</span><span>{yearDays.toLocaleString()} DAYS</span></header><ContributionHeatmap year={year} throughDate={typeof data.throughDate==="string"?data.throughDate:undefined} days={days} active={calendarAnimating} started={calendarStarted} pulsing={calendarPulsing} reducedMotion={reduce}/><footer><span>LOW</span><span className="density-legend"><i/><i/><i/><i/></span><span>PEAK</span></footer></aside>
   </motion.section>;
 }
@@ -251,7 +251,23 @@ function visual(slide:StorySlide,index:number,count:number){
   if(layout==="peak"){
     const peak=data.peakDay as Record<string,unknown>|undefined;
     const peakDate=String(peak?.date??"");
-    return <div className="slide-art slide-art--peak"><span className="peak-orbit"><i/><b>{String(peak?.contributions??"—")}</b></span><strong>{String(peak?.weekday??"PEAK DAY")}</strong><small>{peakDate}</small></div>;
+    const rawPeakCount=Number(peak?.contributions??0);
+    const peakCount=Number.isFinite(rawPeakCount)?Math.max(0,rawPeakCount):0;
+    const peakPulseDuration=`${Math.max(2.05,Math.min(2.85,2.85-Math.log10(peakCount+1)*.32)).toFixed(2)}s`;
+    const peakPulseEnergy=Math.min(.82,.52+Math.log10(peakCount+1)*.1);
+    const tiltPeakOrbit=(event:React.PointerEvent<HTMLSpanElement>)=>{
+      if(event.pointerType==="touch"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      const bounds=event.currentTarget.getBoundingClientRect();
+      const x=(event.clientX-bounds.left)/bounds.width-.5;
+      const y=(event.clientY-bounds.top)/bounds.height-.5;
+      event.currentTarget.style.setProperty("--peak-tilt-x",`${-y*3}deg`);
+      event.currentTarget.style.setProperty("--peak-tilt-y",`${x*3}deg`);
+    };
+    const resetPeakOrbit=(event:React.PointerEvent<HTMLSpanElement>)=>{
+      event.currentTarget.style.setProperty("--peak-tilt-x","0deg");
+      event.currentTarget.style.setProperty("--peak-tilt-y","0deg");
+    };
+    return <div className="slide-art slide-art--peak"><span className="peak-orbit" role="img" style={{"--peak-pulse-duration":peakPulseDuration,"--peak-pulse-energy":peakPulseEnergy} as React.CSSProperties} onPointerMove={tiltPeakOrbit} onPointerLeave={resetPeakOrbit} aria-label={`Peak day: ${peakCount} contributions on ${peakDate}`}><span className="peak-orbit__wave" aria-hidden="true"/><i aria-hidden="true"/><b aria-hidden="true">{String(peak?.contributions??"—")}</b></span><strong>{String(peak?.weekday??"PEAK DAY")}</strong><small>{peakDate}</small></div>;
   }
   if(layout==="time") return <div className="slide-art slide-art--time"><strong>COMMIT TIMESTAMP WINDOWS</strong>{rows.map((row,i)=><div className="time-bucket" key={String(row.id??i)}><span>{String(row.label??row.id??"")}</span><div><i style={{width:`${Math.max(2,Number(row.share??0)*100)}%`}}/></div><b>{Number(row.count??0).toLocaleString()}</b></div>)}<small>Timezone: {String(data.timezone??"UTC")}</small></div>;
   if(layout==="languages") return <div className="slide-art slide-art--languages"><strong>REPOSITORY LANGUAGE MIX</strong>{rows.slice(0,5).map((row,i)=><div key={i}><span>{String(row.name??"")}</span><i style={{width:`${Math.max(4,Number(row.share??0)*100)}%`}}/></div>)}</div>;
