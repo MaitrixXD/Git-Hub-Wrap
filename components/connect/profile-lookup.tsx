@@ -31,6 +31,10 @@ export function ProfileLookup({ variant = "default" }: { variant?: "default" | "
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (profile) {
+      continueToConnect();
+      return;
+    }
     setError("");
     setProfile(null);
     setPending(true);
@@ -42,6 +46,7 @@ export function ProfileLookup({ variant = "default" }: { variant?: "default" | "
         return;
       }
       setProfile(data.profile);
+      continueToConnect(data.profile.login);
     } catch {
       setError("We couldn’t reach CodeWrapped. Please try again.");
     } finally {
@@ -49,9 +54,9 @@ export function ProfileLookup({ variant = "default" }: { variant?: "default" | "
     }
   }
 
-  function continueToConnect() {
-    if (!profile) return;
-    router.push(`/connect?profile=${encodeURIComponent(profile.login)}&year=${year}`);
+  function continueToConnect(login = profile?.login) {
+    if (!login) return;
+    router.push(`/connect?profile=${encodeURIComponent(login)}&year=${year}`);
   }
 
   return (
@@ -66,19 +71,19 @@ export function ProfileLookup({ variant = "default" }: { variant?: "default" | "
           </label> : <input className="text-input" id={profileInputId} name="profile" type="url" value={url} onChange={(event) => { setUrl(event.target.value); setError(""); setProfile(null); }} placeholder="https://github.com/username" autoComplete="url" required aria-invalid={Boolean(error)} aria-describedby={error ? profileErrorId : profileHintId} />}
           <Button type="submit" className={`profile-form__button${landing ? " landing-profile-button" : ""}`} disabled={pending}>{pending ? "Checking…" : landing ? "Generate my recap" : "Find my profile"} <span aria-hidden="true">{landing ? "→" : "↗"}</span></Button>
         </div>
-        <div className={`field${landing ? " landing-year-field" : ""}`} style={{ marginTop: 16 }}>
+        {!landing && <div className="field" style={{ marginTop: 16 }}>
           <label className="field__label" htmlFor={yearInputId}>RECAP YEAR</label>
           <select className="text-input" id={yearInputId} value={year} onChange={(event) => setYear(Number(event.target.value))}>
             {Array.from({ length: currentYear - 2007 }, (_, index) => currentYear - index).map((option) => <option value={option} key={option}>{option}{option === currentYear ? " (so far)" : ""}</option>)}
           </select>
-        </div>
+        </div>}
         {error ? <div><p className="profile-form__error" id={profileErrorId} role="alert">{error}</p><p className="profile-form__hint-link">Check that the URL is a GitHub profile, for example <Link href="https://github.com/octocat" target="_blank" rel="noreferrer">github.com/octocat</Link>.</p></div> : <p className="profile-form__note" id={profileHintId}><span aria-hidden="true">⌑</span> We’ll look up your public profile first.</p>}
         {landing && <p className="landing-profile-connect"><button type="button" onClick={() => document.getElementById(profileInputId)?.focus()}>Connect GitHub</button><span aria-hidden="true">/</span>Connect your account to unlock your complete contribution story.</p>}
       </form>
       {profile && <RevealArticle className="profile-result" aria-live="polite" aria-label="GitHub profile preview">
         <img src={profile.avatarUrl} alt="" width="52" height="52" />
         <div className="profile-result__identity"><strong>{profile.name ?? profile.login}</strong><span>@{profile.login}</span></div>
-        <Button type="button" variant="secondary" onClick={continueToConnect}>Continue <span aria-hidden="true">→</span></Button>
+        <Button type="button" variant="secondary" onClick={() => continueToConnect()}>Continue <span aria-hidden="true">→</span></Button>
       </RevealArticle>}
     </div>
   );

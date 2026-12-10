@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/page-shell";
 import { sampleRecap } from "@/shared/fixtures/recap";
 import { ProfileConnect } from "@/components/connect/profile-connect";
+import { ConnectPermissionReveal, ConnectTitleReveal } from "@/components/connect/connect-scroll-reveal";
 import { validateGitHubProfileUrl } from "@/server/auth/github-oauth";
 import { RevealFooter, RevealHeader, RevealSection } from "@/components/ui/reveal";
 
@@ -25,8 +26,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
           <RevealSection className="connect-intro" aria-labelledby="connect-title">
             <div>
               <p className="eyebrow">PROFILE // ACCOUNT PREVIEW</p>
-              <h1 id="connect-title">We found your GitHub.</h1>
-              <p className="connect-intro__lead">One quick connection, and we’ll turn your coding activity into your {year} developer story.</p>
+              <ConnectTitleReveal year={year} />
             </div>
             <div className="profile-identity">
               <div className="profile-identity__avatar"><img src={`https://github.com/${encodeURIComponent(username ?? "octocat")}.png?size=192`} alt="" /></div>
@@ -34,8 +34,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
             </div>
           </RevealSection>
           <RevealSection className="connect-permissions" aria-labelledby="permissions-title">
-            <h2 id="permissions-title">Let’s get the complete picture.</h2>
-            <ul className="permission-list"><li>Contribution history from your GitHub calendar.</li><li>Public repository statistics and current language totals.</li><li>Public pull requests, issues, and reviews where available.</li><li>No repository write permission is requested.</li></ul>
+            <ConnectPermissionReveal />
             <p className="connect-permissions__explain">CodeWrapped requests GitHub’s <code>read:user</code> scope for identity and contribution data. Repository details and languages are collected from public repositories; private repository metadata and source code are excluded. Some counts may be partial and are labeled in your recap.</p>
             {error && <p className="connect-error" role="alert">{errorMessage(error)}</p>}
             {username ? <ProfileConnect profile={username} year={year} /> : <p className="connect-error" role="alert">Add a valid GitHub profile URL on the homepage before connecting.</p>}

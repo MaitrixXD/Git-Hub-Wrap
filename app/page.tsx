@@ -1,5 +1,10 @@
 import Link from "next/link";
 import { ProfileLookup } from "@/components/connect/profile-lookup";
+import { HeroMagazinePanel } from "@/components/landing/hero-magazine-panel";
+import { LandingScrollReset } from "@/components/landing/landing-scroll-reset";
+import { CodingIdentityStack } from "@/components/landing/coding-identity-stack";
+import { AnimatedStreakCount, IdentityCodeMark, KineticIntroHeading, NightOwlStar, ProjectFlowVisual } from "@/components/landing/landing-motion-visuals";
+import { FinalHeadingReveal, PrivacyRevealList, PrivacyTitleReveal } from "@/components/landing/privacy-reveal-list";
 import { RevealArticle, RevealBlock, RevealFooter, RevealHeader, RevealNav, RevealSection } from "@/components/ui/reveal";
 import { sampleRecap } from "@/shared/fixtures/recap";
 
@@ -10,6 +15,7 @@ function Brand() {
 export default function HomePage() {
   return (
     <div className="page-shell landing-page" id="top">
+      <LandingScrollReset />
       <RevealHeader className="landing-header">
         <Brand />
         <RevealNav className="landing-nav" aria-label="Main navigation">
@@ -28,41 +34,39 @@ export default function HomePage() {
             <div className="landing-steps"><span>01 / YOUR PROFILE</span><i>→</i><span>02 / YOUR STORY</span><i>→</i><span>03 / YOUR YEAR</span></div>
           </div>
           <div className="landing-art" aria-label="Illustrative CodeWrapped recap artwork">
-            <div className="landing-art__orbit" aria-hidden="true" />
-            <div className="landing-art__label">CW—26 <span>ANNUAL ISSUE</span></div>
-            <div className="landing-art__sheet landing-art__sheet--back"><small>YOUR YEAR / 2026</small><b>&lt;/&gt;</b><span>IDEAS INTO IMPACT</span></div>
-            <div className="landing-art__sheet landing-art__sheet--front"><div className="landing-art__sheethead"><span>CODEWRAPPED</span><span>VOL. 01 / 2026</span></div><div className="landing-art__rule"/><small>A YEAR IN REVIEW</small><strong>YOU<br/>SHOWED<br/><em>UP.</em></strong><div className="landing-art__heat" aria-hidden="true">{Array.from({length:96},(_,i)=><i key={i} className={i%7===0||i%13===0?"hot":i%5===0?"soft":""}/>)}</div><div className="landing-art__sheetfoot"><span>YOUR YEAR IN CODE</span><span>SCROLL TO REVEAL ↓</span></div></div>
-            <div className="landing-art__mini"><span>CODING IDENTITY</span><strong>✳</strong><small>A STORY IN THE MAKING</small></div>
-            <div className="landing-art__caption"><span>FIG. 01</span><span>A RECAP, WITH A LITTLE MORE FEELING.</span></div>
+            <div className="landing-art__orbit" aria-hidden="true"><svg viewBox="0 0 100 100"><path id="landing-art-orbit-path" className="landing-art__orbit-track" d="M 58 97 C 34 96, 8 85, 3 61 C -3 31, 18 14, 48 15 C 78 16, 98 34, 97 57 C 96 79, 81 94, 58 97"/><g className="landing-art__orbit-star"><animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;0.5;1" path="M 58 97 C 34 96, 8 85, 3 61 C -3 31, 18 14, 48 15 C 78 16, 98 34, 97 57 C 96 79, 81 94, 58 97"/><path d="M0-.9 .25-.25 .9 0 .25 .25 0 .9-.25 .25-.9 0-.25-.25Z"/><circle r=".2"/></g></svg></div>
+            <div className="landing-art__sheet landing-art__sheet--back"><span className="landing-art__sheet-mark-space" aria-hidden="true"/></div>
+            <HeroMagazinePanel />
+            <CodingIdentityStack />
           </div>
         </RevealSection>
 
         <RevealSection className="landing-intro" id="experience">
-          <div className="landing-section-head"><p className="landing-eyebrow">NOT JUST NUMBERS <span>// 01</span></p><h2>Your year had more<br/>than commits.</h2><p>One year. A thousand small decisions. A few big leaps. Here’s a more human way to look back.</p></div>
+          <div className="landing-section-head"><p className="landing-eyebrow">NOT JUST NUMBERS <span>// 01</span></p><KineticIntroHeading/><p>One year. A thousand small decisions. A few big leaps. Here’s a more human way to look back.</p></div>
           <div className="landing-chapters">
-            <RevealArticle className="landing-chapter"><span className="landing-chapter__index">01 / RHYTHM</span><div className="landing-rhythm" aria-hidden="true">{Array.from({length:42},(_,i)=><i key={i} style={{"--bar":`${18+(i*19%76)}%`} as React.CSSProperties}/>)}</div><h3>Find your flow.</h3><p>See the patterns behind your year: your steady seasons, your sprints, and the moments you kept coming back.</p></RevealArticle>
-            <RevealArticle className="landing-chapter"><span className="landing-chapter__index">02 / IDENTITY</span><div className="landing-identity" aria-hidden="true"><span>YOUR CODE</span><strong>{"{ }"}</strong><i>SHAPED BY CURIOSITY</i></div><h3>Meet your maker self.</h3><p>From the languages you reach for to the hours you get in the zone, your habits tell a story of their own.</p></RevealArticle>
-            <RevealArticle className="landing-chapter"><span className="landing-chapter__index">03 / CREATIONS</span><div className="landing-creation" aria-hidden="true"><small>RECENTLY IN YOUR ORBIT</small><strong>↗</strong><i>PROJECTS · PEOPLE · PROGRESS</i></div><h3>Remember what you made.</h3><p>Revisit the projects, pull requests, and shared work that turned a blank page into something real.</p></RevealArticle>
+            <RevealArticle className="landing-chapter"><span className="landing-chapter__index">01 / RHYTHM</span><div className="landing-rhythm" aria-hidden="true">{Array.from({length:42},(_,i)=><i key={i} style={{"--bar":`${18+(i*19%76)}%`,"--bar-delay":`${-i*38}ms`,"--bar-duration":`${1.2+(i*17%9)*0.1}s`,"--bar-crest":`${0.82+(i*13%5)*0.07}`,"--bar-opacity":i%3===0?".25":i%4===0?".55":".78"} as React.CSSProperties}/>)}</div><h3>Find your flow.</h3><p>See the patterns behind your year: your steady seasons, your sprints, and the moments you kept coming back.</p></RevealArticle>
+            <RevealArticle className="landing-chapter"><span className="landing-chapter__index">02 / IDENTITY</span><IdentityCodeMark/><h3>Meet your maker self.</h3><p>From the languages you reach for to the hours you get in the zone, your habits tell a story of their own.</p></RevealArticle>
+            <RevealArticle className="landing-chapter"><span className="landing-chapter__index">03 / CREATIONS</span><div className="landing-creation"><small>RECENTLY IN YOUR ORBIT</small><ProjectFlowVisual/><i>PROJECTS · PEOPLE · PROGRESS</i></div><h3>Remember what you made.</h3><p>Revisit the projects, pull requests, and shared work that turned a blank page into something real.</p></RevealArticle>
           </div>
         </RevealSection>
 
         <RevealSection className="landing-preview" id="preview">
-          <div className="landing-preview__head"><div><p className="landing-eyebrow">A SNEAK PEEK <span>// 02</span></p><h2>A little of what<br/>your recap can hold.</h2></div><p>Here’s a design preview of the recap format. The figures below are sample values, not your GitHub data.</p></div>
+          <div className="landing-preview__head"><div><p className="landing-eyebrow">A SNEAK PEEK <span>// 02</span></p><h2>A little of what<br/>your recap can hold.</h2></div><p>A glimpse into the milestones, patterns, and stories behind your coding year.</p></div>
           <div className="landing-preview__cards">
-            <RevealArticle className="landing-preview-card landing-preview-card--lime"><span>DESIGN PREVIEW · SAMPLE</span><small>{sampleRecap.year} / CONTRIBUTIONS</small><strong>{sampleRecap.contributions}</strong><p>little pieces of progress</p><div className="landing-preview-card__bars" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{"--bar":`${15+(i*31%82)}%`} as React.CSSProperties}/>)}</div></RevealArticle>
-            <RevealArticle className="landing-preview-card landing-preview-card--violet"><span>DESIGN PREVIEW · SAMPLE</span><small>YOUR CODING RHYTHM</small><strong>{sampleRecap.streak}</strong><p>of showing up, one day at a time</p><div className="landing-preview-card__quote">“Consistency<br/>looks good on you.”</div></RevealArticle>
-            <RevealArticle className="landing-preview-card landing-preview-card--coral"><span>DESIGN PREVIEW · SAMPLE</span><small>YOUR DEVELOPER IDENTITY</small><strong>{sampleRecap.personality}</strong><p>A playful label inspired by sample activity.</p><div className="landing-preview-card__glyph">✳</div></RevealArticle>
+            <RevealArticle className="landing-preview-card landing-preview-card--lime"><span>DESIGN PREVIEW · SAMPLE</span><small>{sampleRecap.year} / CONTRIBUTIONS</small><strong>{sampleRecap.contributions}</strong><p>little pieces of progress</p><div className="landing-preview-card__bars" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{"--bar":`${15+(i*31%82)}%`,"--activity-delay":`${-i*67}ms`,"--activity-duration":`${1.8+(i*7%13)*0.1}s`,"--activity-peak":`${0.72+((Math.floor(i/3)+i%2)%5)*0.055}`} as React.CSSProperties}/>)}</div></RevealArticle>
+            <RevealArticle className="landing-preview-card landing-preview-card--violet"><span>DESIGN PREVIEW · SAMPLE</span><small>YOUR CODING RHYTHM</small><AnimatedStreakCount /><p>of showing up, one day at a time</p><div className="landing-preview-card__quote">“Consistency<br/>looks good on you.”</div></RevealArticle>
+            <RevealArticle className="landing-preview-card landing-preview-card--coral"><span>DESIGN PREVIEW · SAMPLE</span><small>YOUR DEVELOPER IDENTITY</small><strong>{sampleRecap.personality}</strong><p>A playful label inspired by sample activity.</p><NightOwlStar /></RevealArticle>
           </div>
           <div className="landing-preview__links"><span>THE STORY CAN INCLUDE</span><span>RHYTHM · LANGUAGES · PROJECTS · SURPRISES</span><Link href="/recap?preview=1">Explore sample story ↗</Link></div>
         </RevealSection>
 
         <RevealSection className="landing-privacy" id="privacy">
-          <div className="landing-privacy__title"><p className="landing-eyebrow">YOUR CODE, YOUR CALL <span>// 03</span></p><h2>Your code<br/><em>stays yours.</em></h2><p>We turn the activity GitHub makes available into a personal recap. Your source code stays out of it.</p></div>
-          <div className="landing-privacy__points"><RevealBlock><span>01</span><div><h3>Read-only access.</h3><p>We request permission to read your profile and contribution data. No repository write access.</p></div></RevealBlock><RevealBlock><span>02</span><div><h3>Your repositories stay private.</h3><p>Private repository details and source code aren’t collected for your recap.</p></div></RevealBlock><RevealBlock><span>03</span><div><h3>You’re in control.</h3><p>Connect when you’re ready. You can revoke access from your GitHub settings.</p></div></RevealBlock></div>
+          <div className="landing-privacy__title"><p className="landing-eyebrow">YOUR CODE, YOUR CALL <span>// 03</span></p><PrivacyTitleReveal/><p>We turn the activity GitHub makes available into a personal recap. Your source code stays out of it.</p></div>
+          <PrivacyRevealList />
         </RevealSection>
 
         <RevealSection className="landing-final" aria-labelledby="landing-final-title">
-          <p className="landing-eyebrow">YOUR YEAR, REFRAMED</p><h2 id="landing-final-title">The commits are the data.<br/><em>The story is yours.</em></h2><p>Start with your GitHub profile. We’ll take it from there.</p><div id="final-profile-lookup"><ProfileLookup variant="landing" /></div>
+          <p className="landing-eyebrow">YOUR YEAR, REFRAMED</p><FinalHeadingReveal/><p>Start with your GitHub profile. We’ll take it from there.</p><div id="final-profile-lookup"><ProfileLookup variant="landing" /></div>
         </RevealSection>
       </main>
 
