@@ -32,17 +32,10 @@ export function generateStory(analytics: AnalyticsReport, login: string, profile
   const month = get<NonNullable<AnalyticsReport["metrics"]["mostActiveMonth"]["value"]>>("mostActiveMonth");
   const peak = get<NonNullable<AnalyticsReport["metrics"]["peakDay"]["value"]>>("peakDay");
   const languages = get<NonNullable<AnalyticsReport["metrics"]["topLanguages"]["value"]>>("topLanguages");
-  const commits = get<NonNullable<AnalyticsReport["metrics"]["firstLastCommit"]["value"]>>("firstLastCommit");
   const dna = get<NonNullable<AnalyticsReport["metrics"]["codingDna"]["value"]>>("codingDna");
   const openSource = get<NonNullable<AnalyticsReport["metrics"]["openSourceImpact"]["value"]>>("openSourceImpact");
   const collaboration = get<NonNullable<AnalyticsReport["metrics"]["collaboration"]["value"]>>("collaboration");
-  const time = get<NonNullable<AnalyticsReport["metrics"]["activeTimeWindow"]["value"]>>("activeTimeWindow");
   const biggest = get<NonNullable<AnalyticsReport["metrics"]["biggestRepository"]["value"]>>("biggestRepository");
-  const mostStarred = get<NonNullable<AnalyticsReport["metrics"]["mostStarredPublicOwnedRepository"]["value"]>>("mostStarredPublicOwnedRepository");
-  const mostForked = get<NonNullable<AnalyticsReport["metrics"]["mostForkedPublicOwnedRepository"]["value"]>>("mostForkedPublicOwnedRepository");
-  const newRepos = get<number>("newRepositoryCount");
-  const firstNewRepo = get<NonNullable<AnalyticsReport["metrics"]["firstNewRepository"]["value"]>>("firstNewRepository");
-  const personality = analytics.identity.developerPersonality;
   const languagePersonality = analytics.identity.languagePersonality;
   const today = new Date();
   const yearToDate = analytics.year === today.getUTCFullYear();
@@ -95,32 +88,12 @@ export function generateStory(analytics: AnalyticsReport, login: string, profile
     slides.push(slide("repository", "repository", exact ? `${biggest.value.repositoryFullName} led your project work` : `${biggest.value.repositoryFullName} led the observed sample`, exact ? `Your most active project this year, with ${biggest.value.authoredCommitsObserved.toLocaleString()} authored commits observed. ${biggest.value.description ?? ""}`.trim() : `Your most active project in the repositories visible this year, with ${biggest.value.authoredCommitsObserved.toLocaleString()} authored commits observed in a bounded public-repository scan. ${biggest.value.description ?? ""}`.trim(), [metricRef("biggestRepository", exact ? "Biggest project" : "Observed project leader", biggest.value, biggest)], { layout: "project", repository: biggest.value }, true));
   }
 
-  const repositoryHighlights = [
-    mostStarred.value ? { kind: "Most starred", ...mostStarred.value } : null,
-    mostForked.value ? { kind: "Most forked", ...mostForked.value } : null,
-    firstNewRepo.value ? { kind: "First created this year", name: firstNewRepo.value.name, url: firstNewRepo.value.url, description: firstNewRepo.value.description, createdAt: firstNewRepo.value.createdAt } : null,
-  ].filter((item) => item !== null);
-  const achievementMetrics: StoryMetric[] = [];
-  if (newRepos.value !== null) achievementMetrics.push(metricRef("newRepositoryCount", "New repositories", newRepos.value, newRepos));
-  if (contributedRepositories.value !== null) achievementMetrics.push(metricRef("repositoriesContributedTo", "Repositories contributed to", contributedRepositories.value, contributedRepositories));
-  if (mostStarred.value) achievementMetrics.push(metricRef("mostStarredPublicOwnedRepository", "Most starred project", mostStarred.value, mostStarred));
-  if (mostForked.value) achievementMetrics.push(metricRef("mostForkedPublicOwnedRepository", "Most forked project", mostForked.value, mostForked));
-  if (firstNewRepo.value) achievementMetrics.push(metricRef("firstNewRepository", "First repository created this year", firstNewRepo.value, firstNewRepo));
-  if (achievementMetrics.length) slides.push(slide("repository-achievements", "repository_achievements", "Your repositories left a mark", "Repository counts and star/fork totals are current snapshots unless their description says otherwise.", achievementMetrics, { layout: "repository-achievements", highlights: repositoryHighlights, newRepositories: newRepos.value, contributedRepositories: contributedRepositories.value }, true));
-
-  const c = collaboration.value;
-  const collaborationMetrics = c ? [metricRef("collaboration", "Collaboration activity", c, collaboration)] : [];
-  const collabCounts = c ? [c.pullRequestsOpened, c.pullRequestsMerged, c.pullRequestReviews, c.issuesOpened].filter((value): value is number => value !== null) : [];
-  if (c && collabCounts.length) slides.push(slide("collaboration", "collaboration", "Your work reached beyond your own repos", `${c.pullRequestsOpened ?? "Some"} pull requests opened, ${c.pullRequestsMerged ?? "an unavailable number of"} merged, ${c.pullRequestReviews ?? "an unavailable number of"} reviews, and ${c.issuesOpened ?? "an unavailable number of"} issues in the collected public results. ${c.distinctExternalRepositoriesObserved} external repositories were observed.`, collaborationMetrics, { layout: "collaboration", pullRequestsOpened: c.pullRequestsOpened, pullRequestsMerged: c.pullRequestsMerged, reviews: c.pullRequestReviews, issues: c.issuesOpened, externalRepositories: c.distinctExternalRepositoriesObserved }, true));
-
   if (openSource.value) {
     const impact = openSource.value;
     const refs = [metricRef("openSourceImpact", "Open-source activity", impact, openSource)];
     const narrative = `${impact.externalRepositories} external repositories and ${impact.organizations.length} organizations appeared in the collected public search results. ${impact.pullRequestsOpened ?? "Unavailable"} pull requests opened; ${impact.mergedPullRequests ?? "Unavailable"} merged. Results may be partial.`;
     slides.push(slide("open-source", "open_source", "Your open-source journey", narrative, refs, { layout: "opensource", externalRepositories: impact.externalRepositories, organizations: impact.organizations, repositories: impact.repositories, pullRequestsOpened: impact.pullRequestsOpened, mergedPullRequests: impact.mergedPullRequests }, impact.externalRepositories > 0 || impact.pullRequestsOpened !== null, "No external contribution records were available."));
   }
-
-  if (commits.value) slides.push(slide("first-last-commit", "first_last_commit", "The first and last commits we found", `Earliest observed: ${commits.value.first.authoredAt.slice(0, 10)} in ${commits.value.first.repositoryFullName}. Latest observed: ${commits.value.last.authoredAt.slice(0, 10)} in ${commits.value.last.repositoryFullName}. ${commits.coverage === "complete" ? "" : "The scan is partial, so these are observed endpoints only."}`, [metricRef("firstLastCommit", "First and last commits", commits.value, commits)], { layout: "bookends", first: commits.value.first, last: commits.value.last }, true));
 
   const discoveryNotes: string[] = [];
   const days = daily.value ?? [];
