@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700"><defs>
+<clipPath id="face"><path d="M -160 -180 L 105 -180 C 218 12 304 154 440 273 C 574 388 749 534 940 710 L 735 830 C 504 571 245 398 96 415 C 17 426 -40 488 -160 590 Z"/></clipPath>
+<linearGradient id="metal" x1="0" y1="0" x2=".9" y2=".8"><stop stop-color="#505861"/><stop offset=".23" stop-color="#343b44"/><stop offset=".47" stop-color="#414955"/><stop offset=".68" stop-color="#687080"/><stop offset="1" stop-color="#303640"/></linearGradient>
+<linearGradient id="under" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202830"/><stop offset=".6" stop-color="#141b22"/><stop offset="1" stop-color="#080d12"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs><path d="M-150 390 C-28 236 94 154 245 227 C364 294 470 466 735 830 L450 850 C293 595 125 450 -150 510 Z" fill="url(#under)"/></svg>

@@ -26,7 +26,6 @@ export function StitchExportPreview() {
         <div className="export-actions">
           <PngDownload targetId="fixture-poster" filename={`codewrapped-${sampleRecap.year}-${format}.png`} label="Download recap" format={format}/>
           <div className="export-format" role="radiogroup" aria-label="Export format">{formats.map(([value,label,size]) => <button key={value} type="button" role="radio" aria-checked={format===value} onClick={() => setFormat(value)}><span>{label}</span><small>{size}</small></button>)}</div>
-          <button className="button button--secondary" disabled>Copy share link · preview only</button>
           <Link className="button button--quiet" href="/recap?preview=1">Replay story</Link>
         </div>
         <p className="preview-label">PREVIEW MODE · SHARING IS DISABLED</p>

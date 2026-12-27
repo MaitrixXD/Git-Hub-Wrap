@@ -1,3 +1,5 @@
+import { getDeveloperArchetype } from "@/shared/types/developer-archetype";
+import { buildIdentityReveal } from "@/shared/types/identity-reveal";
 import "server-only";
 import type { AnalyticsReport, MetricAvailability } from "@/shared/types/analytics";
 import type { GeneratedStory, StoryMetric, StorySlide, StorySlideType } from "@/shared/types/story";
@@ -42,7 +44,6 @@ export function generateStory(analytics: AnalyticsReport, login: string, profile
   const firstNewRepo = get<NonNullable<AnalyticsReport["metrics"]["firstNewRepository"]["value"]>>("firstNewRepository");
   const personality = analytics.identity.developerPersonality;
   const languagePersonality = analytics.identity.languagePersonality;
-  const award = analytics.identity.developerAward;
   const today = new Date();
   const yearToDate = analytics.year === today.getUTCFullYear();
   const endDate = yearToDate ? today.toISOString().slice(0, 10) : `${analytics.year}-12-31`;
@@ -83,16 +84,15 @@ export function generateStory(analytics: AnalyticsReport, login: string, profile
   const hasPeakDay = Boolean(peak.value && peak.value.contributions > 0);
   slides.push(slide("peak-day", "peak_moment", hasPeakDay ? `${peak.value!.date} was your peak day` : "Your peak day", hasPeakDay ? `${peak.value!.weekday} brought ${peak.value!.contributions.toLocaleString()} GitHub contributions.` : "No positive contribution day was available in this calendar.", hasPeakDay ? [metricRef("peakDay", "Peak day", peak.value!, peak)] : [], { layout: "peak", peakDay: peak.value }, hasPeakDay, "No positive contribution day was available."));
 
-  slides.push(slide("active-time", "active_time", time.value?.dominantWindow ? `Most observed commits landed in ${time.value.buckets.find((bucket) => bucket.id === time.value?.dominantWindow)?.label ?? "one time window"}` : "Your commit-time pattern", time.value ? `Based on ${time.value.totalCommits.toLocaleString()} observed commit timestamps in ${time.value.timezone}. These timestamps describe commit timing, not hours worked.` : "Commit-time distribution was unavailable from the collected commit sample.", time.value ? [metricRef("activeTimeWindow", "Commit-time distribution", time.value, time)] : [], { layout: "time", buckets: time.value?.buckets ?? [], timezone: time.value?.timezone ?? "UTC" }, Boolean(time.value), "No commit timestamps were available."));
-
-  slides.push(slide("language-personality", "language_personality", languagePersonality.value?.title ?? "Your language mix", languagePersonality.value?.description ?? "Your top languages from the public repositories we could inspect.", languages.value ? [metricRef("topLanguages", "Top languages", languages.value, languages)] : [], { layout: "languages", languages: languages.value ?? [] }, Boolean(languagePersonality.value && languages.value?.length), "No language data was available."));
-  slides.push(slide("developer-personality", "developer_personality", personality.value?.title ?? "Your developer personality", personality.value?.description ?? "A playful label based on the activity patterns available for this year.", personality.value ? [metricRef("developerPersonality", "Developer personality", personality.value, personality)] : [], { layout: "personality" }, Boolean(personality.value), "Not enough activity data for this label."));
+  const identityReveal = buildIdentityReveal(analytics, login);
+  slides.push(slide("developer-identity", "developer_personality", "Your coding identities", "Your activity, commit timing and language mix.", [], { layout: "identity-reveal", identityReveal }, true));
   slides.push(slide("coding-dna", "coding_dna", "Your coding DNA", "A compact profile of the calculated activity dimensions. Unavailable dimensions stay empty.", dna.value ? [metricRef("codingDna", "Coding DNA", dna.value, dna)] : [], { layout: "dna", dimensions: dna.value?.dimensions ?? [] }, Boolean(dna.value), "Not enough data to build a coding profile."));
-  slides.push(slide("developer-award", "award", award.value?.title ?? "Your developer award", award.value?.description ?? "A playful award based on the GitHub activity available for this year.", award.value ? [metricRef("developerAward", "Award", award.value, award)] : [], { layout: "award" }, Boolean(award.value), "Not enough data to assign an award."));
+  const archetype = getDeveloperArchetype(analytics);
+  slides.push(slide("developer-award", "award", archetype?.title ?? "Your developer identity", archetype?.description ?? "Insufficient activity data.", [], { layout: "award", archetypeTitle: archetype?.title, archetypeDescription: archetype?.description }, Boolean(archetype), "Not enough data to assign an archetype."));
 
   if (biggest.value) {
     const exact = biggest.coverage === "complete";
-    slides.push(slide("repository", "repository", exact ? `${biggest.value.repositoryFullName} led your project work` : `${biggest.value.repositoryFullName} led the observed sample`, `${biggest.value.authoredCommitsObserved.toLocaleString()} authored commits were observed${exact ? "" : " in a bounded public-repository scan"}. ${biggest.value.description ?? ""}`.trim(), [metricRef("biggestRepository", exact ? "Biggest project" : "Observed project leader", biggest.value, biggest)], { layout: "project", repository: biggest.value }, true));
+    slides.push(slide("repository", "repository", exact ? `${biggest.value.repositoryFullName} led your project work` : `${biggest.value.repositoryFullName} led the observed sample`, exact ? `Your most active project this year, with ${biggest.value.authoredCommitsObserved.toLocaleString()} authored commits observed. ${biggest.value.description ?? ""}`.trim() : `Your most active project in the repositories visible this year, with ${biggest.value.authoredCommitsObserved.toLocaleString()} authored commits observed in a bounded public-repository scan. ${biggest.value.description ?? ""}`.trim(), [metricRef("biggestRepository", exact ? "Biggest project" : "Observed project leader", biggest.value, biggest)], { layout: "project", repository: biggest.value }, true));
   }
 
   const repositoryHighlights = [
@@ -144,7 +144,14 @@ export function generateStory(analytics: AnalyticsReport, login: string, profile
     ...(total.value !== null ? [metricRef("totalContributions", "Contributions", total.value, total)] : []),
     ...(month.value ? [metricRef("mostActiveMonth", "Busiest month", month.value, month)] : []),
     ...(languagePersonality.value ? [metricRef("languagePersonality", "Language personality", languagePersonality.value, languagePersonality)] : []),
-  ], { layout: "closing", yearToDate }, total.value !== null && contributionDays.value !== null, "A calendar total and active-day count are required for a grounded summary."));
+  ], { layout: "closing", yearToDate, portrait: {
+    year: analytics.year, archetype: archetype?.title ?? null, archetypeDescription: archetype?.description ?? null,
+    commits: authoredCommits.value, repositories: get<number>("publicOwnedRepositoryCount").value,
+    pullRequests: collaboration.value?.pullRequestsOpened ?? null, contributions: total.value,
+    language: languages.value?.[0] ?? null, peakMonth: month.value,
+    streak: get<NonNullable<AnalyticsReport["metrics"]["longestStreak"]["value"]>>("longestStreak").value,
+    dimensions: dna.value?.dimensions ?? [], summary
+  } }, total.value !== null && contributionDays.value !== null, "A calendar total and active-day count are required for a grounded summary."));
 
   return { schemaVersion: 1, year: analytics.year, generatedAt: new Date().toISOString(), slides };
 }

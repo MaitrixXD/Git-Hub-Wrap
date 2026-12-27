@@ -16,7 +16,9 @@ export function HeroMagazinePanel() {
   }, [reduceMotion]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowTagline(true), reduceMotion ? 4000 : 6400);
+    // Reveal the message as soon as the front sheet starts moving away,
+    // so the back sheet never sits empty for several seconds.
+    const timer = window.setTimeout(() => setShowTagline(true), 4000);
     return () => window.clearTimeout(timer);
   }, [reduceMotion]);
 

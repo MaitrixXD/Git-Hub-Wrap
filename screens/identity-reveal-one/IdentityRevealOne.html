@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeWrapped 2026 — State C: One Identity</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="234ead96e462a801===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#D3BBFF',
+        'on-secondary': '#3F008D',
+        'secondary-container': '#5B00C5',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#98DA27',
+        'on-tertiary': '#213600',
+        'tertiary-container': '#507900',
+        'on-tertiary-container': '#D4FF93',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'surface': '#121317',
+        'surface-dim': '#0D0E12',
+        'surface-container-lowest': '#0D0E12',
+        'surface-container-low': '#1A1B20',
+        'surface-container': '#1F1F24',
+        'surface-container-high': '#292A2E',
+        'on-surface': '#F2F0F6',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#2F3035',
+        'build-field': '#2563EB',
+        'on-build-field': '#FFFFFF',
+        'build-deep': '#00174B',
+        'on-build-deep': '#DBE1FF',
+        'build-accent': '#8CA8FF',
+        'time-field': '#250059',
+        'on-time-field': '#F7EDFF',
+        'time-mid': '#5B00C5',
+        'on-time-mid': '#FFFFFF',
+        'time-accent': '#BB99FF',
+        'lang-field': '#B2F746',
+        'on-lang-field': '#121F00',
+        'lang-terminal': '#121F00',
+        'on-lang-terminal': '#D4FF93',
+        'lang-accent': '#98DA27',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '0.94', letterSpacing: '-0.04em', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '0.98', letterSpacing: '-0.035em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '1.02', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '1.1', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.5', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.3', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.12em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'chapter-reveal': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'chapter-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'chapter-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-lang-field selection:text-on-lang-field">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Swiss Masthead -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-lg md:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface">CODEWRAPPED // 2026</span>
+          <span class="text-outline-variant" aria-hidden="true">/</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">@mira-chen</span>
+        </div>
+
+        <!-- Solo Identity Switcher (shows reusable single-poster treatment for Build, Timing, or Language) -->
+        <nav aria-label="Single identity preview" class="flex items-center gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline hidden sm:inline">SOLO:</span>
+          <div class="flex items-center border border-outline-variant bg-surface-container">
+            <button type="button" data-solo="build" aria-pressed="true" class="solo-btn px-sm py-xs font-label text-label-sm uppercase bg-on-surface text-surface transition-colors duration-state-change ease-state-change">BUILD</button>
+            <button type="button" data-solo="timing" aria-pressed="false" class="solo-btn px-sm py-xs font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">TIMING</button>
+            <button type="button" data-solo="language" aria-pressed="false" class="solo-btn px-sm py-xs font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">LANGUAGE</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- COMPACT EDITORIAL SECTION HEADING -->
+      <section aria-labelledby="section-heading" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-[1440px] mx-auto px-lg md:px-2xl py-lg flex flex-col md:flex-row md:items-center md:justify-between gap-sm">
+          <div class="flex items-center gap-md">
+            <span class="inline-block w-md h-xs bg-primary-container" aria-hidden="true"></span>
+            <h1 id="section-heading" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface tabular-nums">
+              YOUR DEVELOPER IDENTITIES / 2026
+            </h1>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Three independent signals. Three ways to describe your coding activity.
+          </p>
+        </div>
+      </section>
+
+      <!-- STATE C: SINGLE IDENTITY FEATURE POSTER (Full-bleed 12-column editorial spread) -->
+      <section aria-label="Single Available Developer Identity" class="flex-1 max-w-[1440px] w-full mx-auto flex flex-col">
+
+        <!-- SOLO 1: DEVELOPER IDENTITY (Primary Example) -->
+        <article id="solo-build" class="flex-1 grid grid-cols-1 lg:grid-cols-12 border-b border-outline-variant bg-build-field text-on-build-field">
+          <div class="lg:col-span-7 p-lg md:p-3xl flex flex-col justify-between gap-2xl">
+            <div class="flex items-center justify-between gap-md border-b border-on-build-field/25 pb-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-build-field">HOW YOU BUILD</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-build-field tabular-nums">SOLO FEATURE // CADENCE</span>
+            </div>
+
+            <div class="flex flex-col gap-lg py-xl">
+              <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-build-field text-balance">
+                The<br>Consistent<br>Coder
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-build-field max-w-prose text-pretty">
+                Week after week, your contribution graph held a steady pulse—showing up across seasons rather than burning out in a single weekend.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-2xl gap-y-md pt-lg border-t border-on-build-field/25">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-build-field tabular-nums">142</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-build-field">DAY LONGEST STREAK</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-build-field tabular-nums">294</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-build-field">ACTIVE DAYS</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-build-field tabular-nums">1,847</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-build-field">CONTRIBUTIONS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expanded Deep Navy Contribution & Quarterly Cadence Plane -->
+          <div class="lg:col-span-5 bg-build-deep text-on-build-deep p-lg md:p-3xl flex flex-col justify-between gap-2xl border-t lg:border-t-0 lg:border-l border-on-build-field/20">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-build-accent tabular-nums">52 WEEKS // JAN — DEC 2026</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-build-accent tabular-nums">19 PUBLIC REPOS</span>
+            </div>
+
+            <div class="w-full py-lg">
+              <svg viewBox="0 0 364 140" class="w-full h-auto" role="img" aria-label="Expanded 52-week contribution grid showing 142-day streak">
+                <path d="M0 12 H10 M5 7 V17" stroke="#8CA8FF" stroke-width="1" opacity="0.6"></path>
+                <path d="M354 128 H364 M359 123 V133" stroke="#8CA8FF" stroke-width="1" opacity="0.6"></path>
+                <g id="contrib-matrix-c" transform="translate(14, 16)"></g>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-lg pt-lg border-t border-build-accent/25">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-build-accent">PEAK STREAK WINDOW</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-build-deep tabular-nums">MAY 14 — OCT 02</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-build-accent">YEAR COVERAGE</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-build-deep tabular-nums">80.5%</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SOLO 2: TIMING IDENTITY (Reusable Solo Poster) -->
+        <article id="solo-timing" hidden class="flex-1 grid grid-cols-1 lg:grid-cols-12 border-b border-outline-variant bg-time-field text-on-time-field">
+          <div class="lg:col-span-7 p-lg md:p-3xl flex flex-col justify-between gap-2xl">
+            <div class="flex items-center justify-between gap-md border-b border-time-accent/25 pb-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-time-accent">WHEN YOU CREATE</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-time-field tabular-nums">SOLO FEATURE // ORBIT</span>
+            </div>
+
+            <div class="flex flex-col gap-lg py-xl">
+              <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-time-field text-balance">
+                Night<br>Owl
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-time-accent max-w-prose text-pretty">
+                Your sharpest focus arrived after the rest of the timeline went quiet, with commits clustering deep past midnight.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-2xl gap-y-md pt-lg border-t border-time-accent/25">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-time-field tabular-nums">22:00 — 03:00</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-time-accent">DOMINANT WINDOW</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-time-field tabular-nums">64%</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-time-accent">AFTER-DUSK COMMITS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-lg md:p-3xl flex items-center justify-center border-t lg:border-t-0 lg:border-l border-time-accent/25">
+            <svg viewBox="0 0 300 300" class="w-full max-w-[340px] h-auto" role="img" aria-label="24-hour astronomical clock highlighting peak coding window between 22:00 and 03:00">
+              <circle cx="150" cy="150" r="132" fill="none" stroke="#BB99FF" stroke-width="1" stroke-dasharray="3 5" opacity="0.45"></circle>
+              <circle cx="150" cy="150" r="102" fill="none" stroke="#BB99FF" stroke-width="1" opacity="0.3"></circle>
+              <path d="M 99 62 A 102 102 0 0 1 222 78" fill="none" stroke="#BB99FF" stroke-width="14" stroke-linecap="butt"></path>
+              <path d="M 99 62 A 102 102 0 0 1 222 78" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+              <circle cx="150" cy="150" r="56" fill="#5B00C5"></circle>
+              <circle cx="166" cy="140" r="46" fill="#250059"></circle>
+              <text x="150" y="42" text-anchor="middle" fill="#F7EDFF" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5">00:00</text>
+              <text x="256" y="154" text-anchor="middle" fill="#BB99FF" font-family="IBM Plex Mono, monospace" font-size="10">06:00</text>
+              <text x="150" y="266" text-anchor="middle" fill="#BB99FF" font-family="IBM Plex Mono, monospace" font-size="10">12:00</text>
+              <text x="44" y="154" text-anchor="middle" fill="#BB99FF" font-family="IBM Plex Mono, monospace" font-size="10">18:00</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- SOLO 3: LANGUAGE IDENTITY (Reusable Solo Poster) -->
+        <article id="solo-language" hidden class="flex-1 grid grid-cols-1 lg:grid-cols-12 border-b border-outline-variant bg-lang-field text-on-lang-field">
+          <div class="lg:col-span-7 p-lg md:p-3xl flex flex-col justify-between gap-2xl">
+            <div class="flex items-center justify-between gap-md border-b border-on-lang-field/25 pb-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-lang-field">WHAT YOU SPEAK</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-lang-field tabular-nums">SOLO FEATURE // SYNTAX</span>
+            </div>
+
+            <div class="flex flex-col gap-lg py-xl">
+              <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-lang-field text-balance">
+                The TypeScript<br>Enthusiast
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-lang-field max-w-prose text-pretty">
+                Strict types, modular interfaces, and 3.30 MB of TypeScript authored across your public repositories.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-md pt-lg border-t border-on-lang-field/25">
+              <span data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-lang-field tabular-nums">68.4%</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-lang-field">OF TOTAL REPOSITORY BYTES</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-lang-terminal text-on-lang-terminal p-lg md:p-3xl flex flex-col justify-between gap-xl border-t lg:border-t-0 lg:border-l border-on-lang-field/20">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-lang-accent tabular-nums">$ git-lang --bytes --total=4.82MB</span>
+            <div class="flex flex-col gap-xl">
+              <div class="flex flex-col gap-xs border-b border-lang-accent/25 pb-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-lang-accent">01 // TypeScript&lt;T&gt;</span>
+                <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-lang-terminal tabular-nums">68.4%</span>
+              </div>
+              <div class="flex flex-col gap-xs border-b border-lang-accent/25 pb-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-lang-accent">02 // Rust::fn</span>
+                <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-lang-terminal tabular-nums">19.2%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-lang-accent">03 // Python def</span>
+                <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-lang-terminal tabular-nums">12.4%</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="bg-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-lg md:px-2xl py-lg flex flex-wrap items-center justify-between gap-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline">
+          CODEWRAPPED 2026 — STATE C: 01 IDENTITY AVAILABLE
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">
+          FULL-BLEED FEATURE SPREAD
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function renderMatrixC() {
+      const container = document.getElementById('contrib-matrix-c');
+      if (!container) return;
+      const cols = 26, rows = 7, size = 10, gap = 3;
+      const palette = ['#0A2E8A', '#1E40AF', '#2563EB', '#60A5FA', '#DBEAFE'];
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows; r++) {
+          const inStreak = c >= 7 && c <= 20;
+          const seed = (c * 7 + r * 13) % 11;
+          const colorIdx = inStreak ? (seed > 7 ? 4 : seed > 3 ? 3 : 2) : (seed > 8 ? 3 : seed > 4 ? 1 : 0);
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', String(c * (size + gap)));
+          rect.setAttribute('y', String(r * (size + gap)));
+          rect.setAttribute('width', String(size));
+          rect.setAttribute('height', String(size));
+          rect.setAttribute('fill', palette[colorIdx]);
+          container.appendChild(rect);
+        }
+      }
+    })();
+
+    (function initSoloSwitch() {
+      const btns = document.querySelectorAll('.solo-btn');
+      const map = {
+        build: document.getElementById('solo-build'),
+        timing: document.getElementById('solo-timing'),
+        language: document.getElementById('solo-language'),
+      };
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const target = b.getAttribute('data-solo');
+          Object.entries(map).forEach(([k, el]) => {
+            if (el) el.hidden = k !== target;
+          });
+          btns.forEach((btn) => {
+            const active = btn.getAttribute('data-solo') === target;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.classList.toggle('bg-on-surface', active);
+            btn.classList.toggle('text-surface', active);
+            btn.classList.toggle('text-on-surface-variant', !active);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,228 @@
+.section{position:relative;isolation:isolate;display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:clamp(28px,5vw,88px);width:100%;min-height:calc(100vh - 150px);padding:clamp(36px,7.5vw,120px);overflow:hidden;background:#0b1015;color:#f4f3f1}
+.visual,.facade,.shade,.light{position:absolute;inset:0;pointer-events:none}
+.visual{z-index:-1;--px:0;--py:0;animation:backgroundIn .65s ease both}
+.facade{inset:-3%;background:url('/images/architectural-facade.svg') left center / auto 115% no-repeat;transform:translate3d(calc(var(--px) * -15px),calc(var(--py) * -10px),0);will-change:transform;animation:reveal .85s cubic-bezier(.22,1,.36,1) both}
+.shade{background:linear-gradient(90deg,rgba(8,12,17,.12) 0%,rgba(8,12,17,.12) 35%,#0b1015 75%);animation:backgroundIn .7s ease both}
+.light{background:radial-gradient(ellipse at 25% 40%,rgba(156,173,206,.09),transparent 55%);transform:translate3d(calc(var(--px) * 24px),calc(var(--py) * 18px),0)}
+.projectName,.info{position:relative;min-width:0}
+.projectName{font-family:var(--font-display,"Space Grotesk",sans-serif);font-weight:500;font-size:clamp(44px,5.7vw,100px);line-height:.98;letter-spacing:-.075em;overflow-wrap:anywhere;animation:rise .65s .18s both}
+.info{border-left:2px solid #687077;padding:0 0 0 clamp(22px,3.2vw,52px);animation:rise .65s .32s both}
+.info p{font:600 clamp(10px,1vw,14px) var(--font-mono,monospace);letter-spacing:.06em;color:#c9fa68;margin:0 0 22px}
+.info h1{font:500 clamp(36px,4.8vw,82px)/.98 var(--font-display,"Space Grotesk",sans-serif);letter-spacing:-.07em;overflow-wrap:anywhere;margin:0 0 20px}
+.description{font-size:clamp(14px,1.35vw,21px);line-height:1.55;color:#b5b9c2}
+.info a{display:inline-block;margin-top:12px;color:#c9fa68;font-size:13px}
+@keyframes backgroundIn{from{opacity:0}to{opacity:1}}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.section{grid-template-columns:1fr;align-content:center;gap:28px;padding:36px 24px;min-height:65vh}.facade{background-size:auto 85%;background-position:left top;will-change:auto;transform:none}.shade{background:linear-gradient(0deg,#0b1015 10%,rgba(11,16,21,.6) 65%,rgba(11,16,21,.12))}.info{border-left:0;border-top:1px solid #687077;padding:20px 0 0}.projectName{font-size:clamp(40px,9vw,72px)}.light{display:none}}
+@media(prefers-reduced-motion:reduce){.visual,.facade,.shade,.projectName,.info{animation:none;transform:none;will-change:auto}}
+
+/* The facade spans the recap frame, including the transparent navigation bands. */
+.section{position:static;isolation:auto;overflow:visible;background:transparent}
+.visual{z-index:-1;overflow:hidden}
+.facade{background-size:auto 110%;background-position:left center}
+@media(max-width:800px){
+  .facade{background-size:auto 75%;background-position:left top}
+}
+.facade{background-size:auto 108%;background-position:left top}
+@media(max-width:800px){.facade{background-size:auto 75%}}
+
+/* Independent planes keep the camera movement confined to the scene. */
+.visual {
+  --camera:0;
+  perspective:1100px;
+  background:#0b1015;
+  transform-style:preserve-3d;
+}
+.atmosphere,.architecture,.reflection {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.atmosphere {
+  background:radial-gradient(ellipse at 34% 40%,#1b2330 0%,#0b1015 65%);
+  transform:translate3d(calc(var(--px) * -4px),calc(var(--py) * -3px),-60px) scale(1.07);
+}
+.architecture {
+  inset:-3%;
+  transform-origin:22% 50%;
+  transform:translate3d(calc(var(--px) * -16px + var(--camera) * -20px),calc(var(--py) * -10px),0)
+    rotateY(calc(var(--px) * 1.1deg + var(--camera) * 2deg))
+    rotateX(calc(var(--py) * -1deg)) scale(1.025);
+  will-change:transform;
+  animation:reveal .9s cubic-bezier(.22,1,.36,1) both;
+}
+.architecture .facade {
+  inset:0;
+  background-size:auto 108%;
+  background-position:left top;
+  transform:translateZ(0);
+  animation:none;
+  will-change:auto;
+}
+.reflection {
+  background:linear-gradient(110deg,transparent 26%,rgba(190,205,225,.09) 43%,transparent 59%);
+  background-size:auto 108%;
+  mask:url('/images/architectural-facade.svg') left top / auto 108% no-repeat;
+  transform:translate3d(calc(var(--px) * 7px),0,2px);
+  opacity:.7;
+}
+.light {
+  transform:translate3d(calc(var(--px) * 28px),calc(var(--py) * 20px),0);
+}
+.projectName {
+  text-shadow:0 1px 0 #d8d9dc,0 2px 0 #aeb2bb,0 3px 0 #717782,0 9px 20px rgba(0,0,0,.35);
+}
+.info {
+  background:linear-gradient(135deg,rgba(115,128,148,.075),rgba(25,30,38,.02) 65%);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 1px 0 rgba(215,225,240,.08);
+  padding-top:16px;
+  padding-bottom:16px;
+}
+@media(max-width:800px),(pointer:coarse),(prefers-reduced-motion:reduce) {
+  .architecture,.atmosphere,.reflection,.light { transform:none; will-change:auto; }
+  .architecture { animation:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .visual { perspective:none; }
+}
+.architecture .facade {
+  animation:cameraEnter 1.15s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes cameraEnter {
+  from { transform:translate3d(-18px,8px,-30px) rotateY(-2deg); opacity:.65; }
+  to { transform:translate3d(0,0,0) rotateY(0); opacity:1; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .architecture .facade { animation:none; transform:none; }
+  .info { backdrop-filter:none; -webkit-backdrop-filter:none; }
+}
+.architecture[data-scene-ready="true"] .facade {
+  background-image:url('/images/architectural-facade.svg');
+}
+.section[data-exiting="true"] .projectName,
+.section[data-exiting="true"] .info {
+  animation:sceneCopyOut .32s ease both;
+}
+.section[data-exiting="true"] .visual {
+  animation:sceneOut .36s ease-in both;
+}
+@keyframes sceneCopyOut { to { opacity:0; transform:translateY(-8px); } }
+@keyframes sceneOut { to { opacity:0; } }
+@media(prefers-reduced-motion:reduce) {
+  .section[data-exiting="true"] .projectName,
+  .section[data-exiting="true"] .info,
+  .section[data-exiting="true"] .visual { animation:none; }
+}
+.architecture[data-scene-ready="true"] .facade {
+  background-image:url('/images/architectural-underside.svg');
+}
+@media(min-width:801px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .projectName {
+    rotate: y calc(var(--scene-x,0) * .45deg);
+    translate: calc(var(--scene-x,0) * 2px) calc(var(--scene-y,0) * 2px);
+  }
+  .info {
+    rotate: y calc(var(--scene-x,0) * -.3deg);
+    translate: calc(var(--scene-x,0) * -1px) calc(var(--scene-y,0) * 1px);
+  }
+}
+
+/* One continuous entrance for the complete facade, including every panel. */
+.risingScene {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  animation:facadeRise 1.25s cubic-bezier(.22,1,.36,1) both;
+  will-change:transform;
+}
+.visual { animation:none; }
+.architecture { animation:none; }
+.architecture .facade { animation:none; }
+@keyframes facadeRise {
+  from { transform:translate3d(0,48px,0); }
+  to { transform:translate3d(0,0,0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .risingScene { animation:none; transform:none; will-change:auto; }
+}
+.risingScene {
+  animation:facadeRiseFast .6s linear 0s both;
+}
+@keyframes facadeRiseFast {
+  from { transform:translate3d(0,110px,0); }
+  to { transform:translate3d(0,0,0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .risingScene { animation:none; }
+}
+
+/* Continuous upward travel of the complete facade. */
+.risingScene { animation:none; transform:none; will-change:auto; }
+.architecture[data-scene-ready="false"] .facade {
+  background-repeat:repeat-y;
+  animation:facadeTravel .9s linear infinite;
+  background-size:auto 108%;
+}
+@keyframes facadeTravel {
+  from { background-position:left 0; }
+  to { background-position:left calc(-1 * (100vh * 1.08)); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .architecture[data-scene-ready="false"] .facade { animation:none; }
+}
+.architecture[data-scene-ready="false"] .facade {
+  background-size:auto 108vh;
+  animation-duration:1.8s;
+  animation-timing-function:linear;
+}
+@keyframes facadeTravel {
+  from { background-position:left 0; }
+  to { background-position:left -108vh; }
+}
+
+/* Keep the building fixed. Only the glass tiles travel on its surface. */
+.risingScene,.architecture,.architecture .facade {
+  animation:none;
+}
+.risingScene { transform:none; will-change:auto; }
+.architecture {
+  transform:none;
+  will-change:auto;
+}
+/* Static architectural scene. */
+.visual,.risingScene,.architecture,.architecture .facade,.shade {
+  animation:none;
+}
+.architecture,.architecture .facade,.reflection,.light,.atmosphere {
+  transform:none;
+}
+
+/* Reveal the live repository name line by line. */
+.nameLine > span {
+  display:block;
+  transform-origin:bottom left;
+  animation:projectNameReveal .68s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes projectNameReveal {
+  from { opacity:0; transform:translate3d(0,105%,0) rotateX(-18deg); filter:blur(3px); }
+  to { opacity:1; transform:translate3d(0,0,0) rotateX(0); filter:blur(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nameLine > span { animation:none; opacity:1; transform:none; filter:none; }
+}
+
+
+/* Keep the facade visible while the animated scene initializes. */
+.architecture[data-scene-ready="false"] .facade {
+  animation:none;
+  background-image:url('/images/architectural-facade.svg');
+  background-repeat:no-repeat;
+  background-size:auto 108%;
+  background-position:left top;
+}
+@media(max-width:800px) {
+  .architecture[data-scene-ready="false"] .facade { background-size:auto 75%; }
+}

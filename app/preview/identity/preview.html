@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CodeWrapped Identity Preview</title><style>*{box-sizing:border-box}body{margin:0}.cw-page{min-height:100vh;background:#111014;color:#f4f0e8;padding:30px 24px 48px;font-family:var(--font-inter,Arial,sans-serif)}
+.cw-frame{max-width:1120px;margin:auto}
+.cw-header,.cw-footer,.cw-sectionLabel,.cw-cardTop,.cw-ticks,.cw-tag{display:flex;align-items:center;justify-content:space-between}
+.cw-header{padding:10px 0 24px;border-bottom:1px solid #39363e}
+.cw-brand{font-weight:850;letter-spacing:-.055em;font-size:21px;color:inherit;text-decoration:none}.cw-brand span{color:#c9fa68;font-size:29px;vertical-align:middle;margin-right:5px}
+.cw-tag,.cw-eyebrow,.cw-sectionLabel,.cw-cardTop span,.cw-art small,.cw-ticks,.cw-footer,.cw-proof{font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.08em}
+.cw-tag{gap:9px;color:#c4becd}.cw-tag i{width:8px;height:8px;border-radius:50%;background:#c9fa68}
+.cw-hero{margin-top:26px;border:1px solid #494151;border-radius:22px;background:radial-gradient(ellipse at 83% 48%,#35234e 0%,transparent 47%),#1c1922;padding:30px 38px 34px;overflow:hidden}
+.cw-eyebrow{color:#c4b3e9}.cw-eyebrow span{color:#c9fa68}
+.cw-heroGrid{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:16px;min-height:265px}
+.cw-intro{color:#c9bfda;font-size:15px;margin:24px 0 8px}
+.cw-hero h1{font-family:var(--font-space,Arial,sans-serif);font-weight:750;letter-spacing:-.075em;line-height:.94;font-size:clamp(48px,7vw,94px);margin:0;max-width:710px}
+.cw-dot{color:#c9fa68}.cw-sub{color:#c2b9ca;line-height:1.5;max-width:470px;font-size:16px}
+.cw-proof{display:inline-flex;align-items:center;gap:8px;color:#d4f5a1;border:1px solid #53613c;border-radius:50px;padding:9px 13px;margin-top:6px}.cw-proof span{font-size:15px}
+.cw-art{position:relative;aspect-ratio:1;max-width:270px;width:90%;margin:auto;display:grid;place-items:center}
+.cw-orbit,.cw-orbit2{position:absolute;inset:8%;border:1px solid #9270c4;border-radius:50%;transform:rotate(-28deg)}.cw-orbit2{inset:19% 0;border-color:#c9fa68;transform:rotate(-38deg)}
+.cw-star{font-size:clamp(90px,13vw,165px);line-height:1;color:#ba95ff;text-shadow:0 0 40px #8356c755;transform:rotate(-12deg)}
+.cw-art small{position:absolute;bottom:0;color:#a899b8}
+.cw-details{margin-top:30px}.cw-sectionLabel{color:#e4ddec;padding-bottom:13px;border-bottom:1px solid #39363e}.cw-sectionLabel span{color:#8e8799}
+.cw-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.cw-card{background:#1b1920;border:1px solid #39343f;border-radius:16px;padding:20px;min-height:185px;--accent:#c19bff}
+.cw-card:nth-child(2){--accent:#ffab91}.cw-card:nth-child(3){--accent:#c9fa68}
+.cw-cardTop{color:var(--accent);gap:8px}.cw-cardTop b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#29232f;font-size:22px}.cw-cardTop span{font-size:10px}
+.cw-card h2{font-size:clamp(19px,2.3vw,28px);line-height:1.1;letter-spacing:-.055em;margin:17px 0 6px}.cw-card p{font-size:13px;color:#aaa3b3;margin:0 0 19px;line-height:1.45}
+.cw-miniBars,.cw-stack,.cw-clockLine{display:flex;gap:3px;height:9px}.cw-miniBars i{background:var(--accent);flex:1;border-radius:2px}.cw-clockLine{position:relative;background:#39343f;border-radius:8px;height:5px;margin-top:24px}.cw-clockLine i{position:absolute;background:var(--accent);width:10px;height:10px;border-radius:50%;top:-3px}
+.cw-ticks{color:#aaa3b3;font-size:9px;letter-spacing:0;margin-top:7px;gap:5px}.cw-stack{overflow:hidden;border-radius:5px}.cw-stack i{background:#c9fa68}.cw-stack i:nth-child(2){background:#9675d6}.cw-stack i:nth-child(3){background:#ffab91}
+.cw-footer{margin-top:22px;color:#a49aac;gap:12px;flex-wrap:wrap}.cw-switch{display:flex;gap:5px}.cw-switch button{color:#c7bece;border:1px solid #413b49;background:transparent;border-radius:20px;padding:7px 13px;cursor:pointer}.cw-switch button[aria-pressed=true]{background:#c9fa68;color:#151710;border-color:#c9fa68}
+@media(max-width:700px){.cw-page{padding:18px 14px 32px}.cw-hero{padding:22px}.cw-heroGrid{grid-template-columns:1fr}.cw-art{max-width:150px}.cw-cards{grid-template-columns:1fr}.cw-card{min-height:0}.cw-tag{font-size:9px}}
+</style>
+<main class="cw-page"><div class="cw-frame">
+<header class="cw-header"><div class="cw-brand"><span>✳</span> CODEWRAPPED</div><span class="cw-tag">STUDIO PREVIEW <i></i></span></header>
+<section class="cw-hero"><div class="cw-eyebrow"><span>01 / 03</span> · CODING IDENTITY</div>
+<div class="cw-heroGrid"><div><p class="cw-intro" id="intro"></p><h1 id="hero"></h1><p class="cw-sub">Your activity tells a story through consistency, timing and the languages you use.</p><div class="cw-proof" id="proof"></div></div>
+<div class="cw-art" aria-hidden="true"><div class="cw-orbit"></div><div class="cw-orbit2"></div><div class="cw-star">✳</div><small>IDENTITY / 001</small></div></div></section>
+<section class="cw-details"><div class="cw-sectionLabel">YOUR IDENTITY BREAKDOWN <span>03 SIGNALS</span></div><div class="cw-cards">
+<article class="cw-card"><div class="cw-cardTop"><b>✳</b><span>01 / DEVELOPER</span></div><h2 id="dev"></h2><p id="evidence"></p><div class="cw-miniBars" id="bars"></div></article>
+<article class="cw-card"><div class="cw-cardTop"><b>☾</b><span>02 / TIMING</span></div><h2 id="timing"></h2><p id="time"></p><div class="cw-clockLine"><i id="clock"></i></div><div class="cw-ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></article>
+<article class="cw-card"><div class="cw-cardTop"><b>&lt;/&gt;</b><span>03 / LANGUAGE</span></div><h2 id="language"></h2><p id="lang"></p><div class="cw-stack" id="stack"></div><div class="cw-ticks" id="langs"></div></article>
+</div></section><footer class="cw-footer"><span>Sample profiles · Preview data</span><div class="cw-switch" id="switch"></div></footer></div></main>
+<script>const profiles = [
+  { name: "Alex", developer: "The Consistent Coder", evidence: "25-day contribution streak", timing: "Night Owl", time: "62% of observed commits · 22:00–04:59", language: "TypeScript Enthusiast", lang: "TypeScript · 68% of language bytes", shares: [68, 22, 10], languages: ["TypeScript", "Python", "CSS"] },
+  { name: "Sam", developer: "The Steady Builder", evidence: "58% of calendar days active", timing: "Early Bird", time: "54% of observed commits · 05:00–08:59", language: "The Polyglot Developer", lang: "6 languages · leading share 32%", shares: [32, 26, 42], languages: ["Python", "Go", "Other languages"] },
+  { name: "Jordan", developer: "The Builder", evidence: "8 public repositories", timing: "Evening Builder", time: "48% of observed commits · 17:00–21:59", language: "Rust Enthusiast", lang: "Rust · 74% of language bytes", shares: [74, 16, 10], languages: ["Rust", "Shell", "CSS"] },
+];
+const el=id=>document.getElementById(id);
+el('bars').innerHTML='<i></i>'.repeat(20);
+function show(i){const p=profiles[i];el('intro').textContent='Meet your developer identity, '+p.name+'.';el('hero').textContent=p.developer;const dot=document.createElement('span');dot.className='cw-dot';dot.textContent='.';el('hero').append(dot);
+for(const [id,key] of Object.entries({dev:'developer',evidence:'evidence',timing:'timing',time:'time',language:'language',lang:'lang'}))el(id).textContent=p[key];
+el('proof').textContent='↗ '+p.evidence;el('clock').style.left=['87%','27%','79%'][i];
+el('stack').replaceChildren(...p.shares.map(s=>{const b=document.createElement('i');b.style.width=s+'%';return b}));
+el('langs').replaceChildren(...p.languages.map(l=>{const b=document.createElement('span');b.textContent=l;return b}));
+[...el('switch').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
+profiles.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>show(i);el('switch').append(b)});show(0);
+</script></html>

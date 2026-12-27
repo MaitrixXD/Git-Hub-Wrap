@@ -122,11 +122,11 @@ export function openSourceMetrics(collection: GitHubCollection) {
   const merged = collection.activity.mergedPullRequests;
   const externalRepos = new Set([...pr.items, ...issues.items, ...merged.items].filter((item) => item.repositoryFullName.split("/")[0]?.toLowerCase() !== collection.profile.login.toLowerCase()).map((item) => item.repositoryFullName.toLowerCase()));
   const externalItems = [...pr.items, ...issues.items, ...merged.items].filter((item) => item.repositoryFullName.split("/")[0]?.toLowerCase() !== collection.profile.login.toLowerCase());
-  const repositoryMap = new Map<string, { fullName: string; url: string; notableItems: Array<{ title: string; url: string; kind: "pull_request" | "issue"; merged: boolean }> }>();
+  const repositoryMap = new Map<string, { fullName: string; url: string; notableItems: Array<{ title: string; url: string; kind: "pull_request" | "issue"; merged: boolean; number?: number; status?: "open" | "merged" | "closed" }> }>();
   for (const item of externalItems) {
     const key = item.repositoryFullName.toLowerCase();
     const repository = repositoryMap.get(key) ?? { fullName: item.repositoryFullName, url: item.repositoryUrl, notableItems: [] };
-    if (!repository.notableItems.some((entry) => entry.url === item.url) && repository.notableItems.length < 3) repository.notableItems.push({ title: item.title, url: item.url, kind: item.kind, merged: item.merged });
+    if (!repository.notableItems.some((entry) => entry.url === item.url) && repository.notableItems.length < 3) repository.notableItems.push({ title: item.title, url: item.url, kind: item.kind, merged: item.merged, number: item.number, status: item.kind === "pull_request" ? item.merged ? "merged" : item.closedAt ? "closed" : "open" : undefined });
     repositoryMap.set(key, repository);
   }
   const externalRepositories = Array.from(repositoryMap.values()).sort((a, b) => a.fullName.localeCompare(b.fullName));
@@ -136,7 +136,7 @@ export function openSourceMetrics(collection: GitHubCollection) {
   }
   const values: OpenSourceImpactValue = {
     externalRepositories: externalRepos.size,
-    organizations: Array.from(new Set(externalRepositories.map((repository) => repository.fullName.split("/")[0]).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
+    organizations: [],
     repositories: externalRepositories,
     pullRequestsOpened: pr.total ?? (pr.coverage.state === "unavailable" && !pr.items.length ? null : pr.items.length),
     mergedPullRequests: merged.total ?? (merged.coverage.state === "unavailable" && !merged.items.length ? null : merged.items.length),

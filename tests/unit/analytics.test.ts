@@ -170,3 +170,26 @@ describe("repository metrics and explainable rules", () => {
     expect(story.slides.some((item) => item.id === "year-summary")).toBe(false);
   });
 });
+
+describe("identity reveal source rules", () => {
+  it("distinguishes a retrieved zero calendar from missing contributions", () => {
+    const base = collection();
+    const zero = collection({ contributions: { ...base.contributions, days: [day("2026-01-01", 0)] } });
+    expect(classifyDeveloperPersonality(zero).value?.id).toBe("quiet-year");
+    const missing = collection({ coverage: { ...base.coverage, contributions: { state: "unavailable", source: "github_graphql" } } });
+    expect(classifyDeveloperPersonality(missing).status).toBe("unavailable");
+  });
+  it("prefers the streak rule over repository presence", () => {
+    const base = collection();
+    const days = Array.from({length: 14}, (_,i)=>day(new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),1));
+    expect(classifyDeveloperPersonality(collection({ contributions: { ...base.contributions, days } })).value?.id).toBe("consistent-coder");
+  });
+  it("uses the existing timezone conversion for commit windows", async () => {
+    const { commitMetrics } = await import("@/server/analytics/activity");
+    const base = collection();
+    const commit = { sha: "abc", repositoryFullName: "octo/repo", repositoryUrl: "https://github.com/octo/repo", url: "https://github.com/octo/repo", authoredAt: "2026-01-01T00:00:00Z", message: "sample" };
+    const input = collection({ activity: { ...base.activity, commits: { total: 1, items: [commit], coverage: partialRest } } });
+    expect(commitMetrics(input, "UTC").activeTimeWindow.value?.dominantWindow).toBe("night_owl");
+    expect(commitMetrics(input, "Asia/Kolkata").activeTimeWindow.value?.dominantWindow).toBe("early_bird");
+  });
+});

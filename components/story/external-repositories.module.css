@@ -1,0 +1,24 @@
+.chapter{width:min(calc(100% - 48px),1280px);margin:0 auto;padding:clamp(24px,4vw,64px) 0;color:#f3f1eb}
+.header p:first-child,.stats small,.sectionHead span,.card small,.status,.notable small{font:11px var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+.header p:first-child{color:#c8ff45;margin:0 0 14px}
+.header h1{font:600 clamp(42px,6vw,94px)/.98 var(--font-display,Arial,sans-serif);letter-spacing:-.065em;margin:0}
+.intro,.empty,.notable p{color:#a6a9b5;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px 0 38px}
+.stats article{border-top:1px solid #626b45;padding:16px 0;display:grid;gap:8px}
+.stats small{color:#c8ff45}.stats strong{font:600 clamp(38px,5vw,76px)/1 var(--font-display,Arial,sans-serif);letter-spacing:-.06em}
+.sectionHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #343742;padding-bottom:12px;margin-bottom:16px}
+.sectionHead h2,.notable h2{font:600 clamp(22px,2.5vw,36px) var(--font-display,Arial,sans-serif);letter-spacing:-.045em;margin:0}
+.sectionHead span,.card small,.notable small{color:#a6a9b5}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card,.notable article{background:#16191f;border:1px solid #30343f;border-radius:10px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#91ad43}
+.card h3{font:600 clamp(22px,2.5vw,36px) var(--font-display,Arial,sans-serif);letter-spacing:-.04em;margin:5px 0 14px;overflow-wrap:anywhere}
+.chapter a{color:inherit;text-decoration:none}.chapter a:hover{color:#c8ff45;text-decoration:underline}
+.contribution{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid #30343f;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
+.status{border:1px solid #454c58;border-radius:20px;padding:4px 8px;white-space:nowrap;color:#c5c9d3;font-size:9px}
+.merged{color:#c8ff45;border-color:#6d8235}.open{color:#9bd9aa}.closed{color:#b7a9b9}
+.notable{margin-top:32px;display:grid;gap:12px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s,border-color .2s}
+.visible{opacity:1;transform:translateY(0)}
+@media(max-width:700px){.chapter{width:calc(100% - 36px)}.cards{grid-template-columns:1fr}.stats{gap:12px}.sectionHead{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.reveal,.visible{opacity:1;transform:none;transition:none}.card:hover{transform:none}}

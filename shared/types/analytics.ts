@@ -23,7 +23,7 @@ export type FirstLastCommitValue = { first: Pick<NormalizedCommit, "sha" | "repo
 export type OpenSourceImpactValue = {
   externalRepositories: number;
   organizations: string[];
-  repositories: Array<{ fullName: string; url: string; notableItems: Array<{ title: string; url: string; kind: "pull_request" | "issue"; merged: boolean }> }>;
+  repositories: Array<{ fullName: string; url: string; notableItems: Array<{ title: string; url: string; kind: "pull_request" | "issue"; merged: boolean; number?: number; status?: "open" | "merged" | "closed" }> }>;
   pullRequestsOpened: number | null;
   mergedPullRequests: number | null;
   issuesOpened: number | null;

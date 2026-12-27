@@ -1,0 +1,330 @@
+.page {
+  background: radial-gradient(ellipse at 95% 0%, #addb33 0%, transparent 35%), linear-gradient(135deg, #d6fa68, #b8ed36 85%);
+  color: #101707;
+  min-height: 100svh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  gap: 2.4%;
+  padding: clamp(64px, 8svh, 86px) 5% clamp(66px, 8.2svh, 84px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  align-items: center;
+}
+
+.page:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#f2ffab30 1px, transparent 1px), linear-gradient(90deg, #f2ffab30 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: linear-gradient(transparent 40%, black);
+}
+
+.intro {
+  align-self: stretch;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro h1 {
+  font-size: clamp(34px, min(5.2vw, 7.8svh), 84px);
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+  font-weight: 750;
+  margin: 0;
+}
+
+.intro p {
+  font: 600 clamp(10px, min(1vw, 1.55svh), 16px) / 1.38 var(--font-mono, monospace);
+  letter-spacing: 0.13em;
+  margin: 1em 0 0;
+}
+
+.art {
+  width: 104%;
+  max-height: 41svh;
+  height: auto;
+  margin: auto -2% -6%;
+  overflow: visible;
+  display: block;
+}
+
+.orbitSheen {
+  stroke-dasharray: 0.18 0.82;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: orbit-sheen 4.8s linear 1.7s infinite;
+}
+
+.orbitSheenAlt {
+  stroke-dasharray: 0.16 0.84;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: orbit-sheen 5.6s linear 1.85s infinite;
+}
+
+@keyframes orbit-sheen {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(8px, 1.05svh, 14px) clamp(10px, 1vw, 18px);
+  align-content: center;
+}
+
+.card,
+.summary {
+  border-radius: clamp(12px, 1.3vw, 20px);
+  padding: clamp(11px, 1.4svh, 20px) clamp(14px, 1.45vw, 24px);
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.card {
+  background: radial-gradient(ellipse at 100% 100%, #354414 0%, transparent 55%), #11170b;
+  color: #f4f5e9;
+  border: 1px solid #455821;
+}
+
+.card header,
+.summary header {
+  font-size: clamp(11px, min(1.05vw, 1.65svh), 17px);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card header span {
+  color: #c5f449;
+  font-size: 1.25em;
+}
+
+.content {
+  margin-top: clamp(6px, 0.9svh, 14px);
+}
+
+.content strong {
+  font-size: clamp(18px, min(2.15vw, 3.2svh), 34px);
+  line-height: 1.06;
+  font-style: italic;
+  letter-spacing: -0.045em;
+}
+
+.blockStrong {
+  display: block;
+}
+
+.content p,
+.summary p {
+  margin: 0.35em 0 0;
+  font-size: clamp(11px, min(1vw, 1.5svh), 15px);
+  line-height: 1.32;
+  color: #bfc6ae;
+}
+
+.numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.numbers > div {
+  flex: 1;
+  border-right: 1px solid #5b653f;
+  padding-right: 5px;
+}
+
+.numbers > div:last-child {
+  border: 0;
+}
+
+.numbers strong {
+  font-style: normal;
+  font-size: clamp(16px, min(1.85vw, 2.75svh), 29px);
+}
+
+.numbers p {
+  font-size: clamp(9px, min(0.85vw, 1.3svh), 13px);
+}
+
+.langMeter,
+.strengthMeter {
+  margin-top: 7px;
+  height: 3px;
+  width: 68%;
+  border-radius: 999px;
+  background: #2b3714;
+  overflow: hidden;
+}
+
+.langMeter span,
+.strengthMeter span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a6db2d 0%, #e4ff88 100%);
+}
+
+.trophy {
+  position: absolute;
+  right: 8%;
+  bottom: 4%;
+  font-size: clamp(26px, min(4vw, 6svh), 64px);
+  color: #b8e83b;
+  opacity: 0.7;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(197, 244, 73, 0.32));
+}
+
+.peakSweep {
+  background: linear-gradient(100deg, #f4f5e9 0%, #f4f5e9 42%, #d8ff72 50%, #f4f5e9 58%, #f4f5e9 100%);
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-sweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.9s 1 forwards;
+}
+
+@keyframes text-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+.dna {
+  display: grid;
+  gap: clamp(3px, 0.55svh, 6px);
+}
+
+.dna div {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(9px, min(0.82vw, 1.25svh), 13px);
+}
+
+.dna i {
+  height: 6px;
+  border-radius: 8px;
+  background: #35421c;
+  overflow: hidden;
+}
+
+.dna b {
+  display: block;
+  height: 100%;
+  background: #c8f64b;
+  border-radius: 8px;
+}
+
+.summary {
+  background: #d7fa70;
+  border: 1px solid #e3ff91;
+  animation: summary-glow 1.2s ease-out 1s both;
+}
+
+@keyframes summary-glow {
+  from {
+    box-shadow: 0 0 0 rgba(227, 255, 145, 0);
+  }
+  to {
+    box-shadow: 0 10px 30px rgba(176, 232, 48, 0.25);
+  }
+}
+
+.summary p {
+  color: #283410;
+}
+
+.summary header {
+  font-size: clamp(13px, min(1.3vw, 2svh), 21px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitSheen,
+  .orbitSheenAlt,
+  .peakSweep,
+  .summary {
+    animation: none !important;
+  }
+  .peakSweep {
+    background: none;
+    color: #f4f5e9;
+  }
+}
+
+@media (max-width: 850px) {
+  .page {
+    height: auto;
+    min-height: 100svh;
+    grid-template-columns: 1fr;
+    padding: 88px 24px 92px;
+    gap: 18px;
+  }
+  .intro {
+    min-height: 180px;
+  }
+  .intro h1 {
+    font-size: clamp(40px, 9vw, 72px);
+  }
+  .intro h1 br {
+    display: none;
+  }
+  .intro p {
+    margin: 0.7em 0;
+  }
+  .art {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 38%;
+    max-height: none;
+    margin: 0;
+  }
+  .intro h1,
+  .intro p {
+    max-width: 65%;
+  }
+  .card {
+    min-height: 112px;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .numbers strong {
+    font-size: 22px;
+  }
+  .art {
+    width: 36%;
+  }
+}

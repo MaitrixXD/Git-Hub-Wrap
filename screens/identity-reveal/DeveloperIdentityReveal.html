@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeWrapped 2026 — Developer Identity Reveal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="234ead96e462a801===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#D3BBFF',
+        'on-secondary': '#3F008D',
+        'secondary-container': '#5B00C5',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#98DA27',
+        'on-tertiary': '#213600',
+        'tertiary-container': '#507900',
+        'on-tertiary-container': '#D4FF93',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'surface': '#121317',
+        'surface-dim': '#0D0E12',
+        'surface-container-lowest': '#0D0E12',
+        'surface-container-low': '#1A1B20',
+        'surface-container': '#1F1F24',
+        'surface-container-high': '#292A2E',
+        'on-surface': '#F2F0F6',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#2F3035',
+        'build-field': '#2563EB',
+        'on-build-field': '#FFFFFF',
+        'build-deep': '#00174B',
+        'on-build-deep': '#DBE1FF',
+        'build-accent': '#8CA8FF',
+        'time-field': '#250059',
+        'on-time-field': '#F7EDFF',
+        'time-mid': '#5B00C5',
+        'on-time-mid': '#FFFFFF',
+        'time-accent': '#BB99FF',
+        'lang-field': '#B2F746',
+        'on-lang-field': '#121F00',
+        'lang-terminal': '#121F00',
+        'on-lang-terminal': '#D4FF93',
+        'lang-accent': '#98DA27',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '0.94', letterSpacing: '-0.04em', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '0.98', letterSpacing: '-0.035em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '1.02', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '1.1', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.5', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.3', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.12em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'chapter-reveal': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'chapter-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'chapter-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-lang-field selection:text-on-lang-field">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Swiss Masthead -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-lg md:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface">CODEWRAPPED // 2026</span>
+          <span class="text-outline-variant" aria-hidden="true">/</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">@mira-chen</span>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">STATE A // 03 IDENTITIES</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- COMPACT EDITORIAL SECTION HEADING -->
+      <section aria-labelledby="section-heading" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-[1440px] mx-auto px-lg md:px-2xl py-lg flex flex-col md:flex-row md:items-center md:justify-between gap-sm">
+          <div class="flex items-center gap-md">
+            <span class="inline-block w-md h-xs bg-primary-container" aria-hidden="true"></span>
+            <h1 id="section-heading" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface tabular-nums">
+              YOUR DEVELOPER IDENTITIES / 2026
+            </h1>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Three independent signals. Three ways to describe your coding activity.
+          </p>
+        </div>
+      </section>
+
+      <!-- THE THREE IDENTITY EXPERIENCES: Asymmetric Editorial Narrative -->
+      <section aria-label="Developer Identities" class="max-w-[1440px] mx-auto">
+        <div id="identities-grid" class="grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- A. DEVELOPER IDENTITY: HOW YOU BUILD (Electric Blue, Full-Width Asymmetric Spread) -->
+          <article id="identity-build" data-identity="build" class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 border-b border-outline-variant bg-build-field text-on-build-field">
+            <!-- Left Editorial Type Column -->
+            <div class="lg:col-span-7 p-lg md:p-2xl flex flex-col justify-between gap-lg">
+              <div class="flex items-center justify-between gap-md border-b border-on-build-field/25 pb-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-build-field">HOW YOU BUILD</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-build-field tabular-nums">01 // CADENCE</span>
+              </div>
+
+              <div class="flex flex-col gap-md py-sm">
+                <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-build-field text-balance">
+                  The Consistent<br>Coder
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-build-field max-w-prose text-pretty">
+                  Week after week, your contribution graph held a steady pulse—showing up across seasons rather than burning out in a single weekend.
+                </p>
+              </div>
+
+              <!-- Integrated Typographic Statistics (no separate metric boxes) -->
+              <div class="flex flex-wrap items-center gap-x-2xl gap-y-sm pt-md border-t border-on-build-field/25">
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-build-field tabular-nums">142</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-build-field">DAY LONGEST STREAK</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-build-field tabular-nums">294</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-build-field">ACTIVE DAYS</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-build-field tabular-nums">1,847</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-build-field">CONTRIBUTIONS</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Contribution-Grid Graphic Plane -->
+            <div class="lg:col-span-5 bg-build-deep text-on-build-deep p-lg md:p-2xl flex flex-col justify-between gap-md border-t lg:border-t-0 lg:border-l border-on-build-field/20">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-build-accent tabular-nums">52 WEEKS // JAN — DEC 2026</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-build-accent tabular-nums">19 PUBLIC REPOS</span>
+              </div>
+
+              <!-- Custom SVG Modular Contribution Matrix -->
+              <div class="w-full py-xs">
+                <svg viewBox="0 0 364 140" class="w-full h-auto" role="img" aria-label="Abstract modular contribution grid representing 142-day streak and 294 active days">
+                  <!-- Swiss registration crosshairs -->
+                  <path d="M0 12 H10 M5 7 V17" stroke="#8CA8FF" stroke-width="1" opacity="0.6"></path>
+                  <path d="M354 128 H364 M359 123 V133" stroke="#8CA8FF" stroke-width="1" opacity="0.6"></path>
+                  <!-- 26x7 stylized high-impact contribution blocks -->
+                  <g id="contrib-matrix" transform="translate(14, 16)"></g>
+                </svg>
+              </div>
+
+              <div class="flex items-center justify-between pt-sm border-t border-build-accent/25">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-build-deep">PEAK RUN: MAY 14 — OCT 02</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-build-accent tabular-nums">80.5% YEAR COVERAGE</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- B. TIMING IDENTITY: WHEN YOU CREATE (Deep Violet, Tall Astronomical Column) -->
+          <article id="identity-timing" data-identity="timing" class="lg:col-span-5 bg-time-field text-on-time-field p-lg md:p-2xl flex flex-col justify-between gap-2xl border-b border-outline-variant lg:border-r">
+            <div class="flex items-center justify-between gap-md border-b border-time-accent/25 pb-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-time-accent">WHEN YOU CREATE</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-time-field tabular-nums">CHAPTER II // ORBIT</span>
+            </div>
+
+            <!-- Astronomical 24-Hour Orbital Dial (SVG) -->
+            <div class="flex flex-col items-center justify-center py-md">
+              <svg viewBox="0 0 300 300" class="w-full max-w-[280px] h-auto" role="img" aria-label="24-hour astronomical clock highlighting peak coding window between 22:00 and 03:00">
+                <!-- Outer hairline orbit -->
+                <circle cx="150" cy="150" r="132" fill="none" stroke="#BB99FF" stroke-width="1" stroke-dasharray="3 5" opacity="0.45"></circle>
+                <!-- Middle solid ring -->
+                <circle cx="150" cy="150" r="102" fill="none" stroke="#BB99FF" stroke-width="1" opacity="0.3"></circle>
+                <!-- Peak Night Owl Arc (22:00 to 03:00 = top-left to top-right across 00:00) -->
+                <path d="M 99 62 A 102 102 0 0 1 222 78" fill="none" stroke="#BB99FF" stroke-width="14" stroke-linecap="butt"></path>
+                <path d="M 99 62 A 102 102 0 0 1 222 78" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+                <!-- Inner eclipse core -->
+                <circle cx="150" cy="150" r="56" fill="#5B00C5"></circle>
+                <circle cx="166" cy="140" r="46" fill="#250059"></circle>
+                <!-- Cardinal hour ticks -->
+                <line x1="150" y1="10" x2="150" y2="26" stroke="#F7EDFF" stroke-width="1.5"></line>
+                <line x1="290" y1="150" x2="274" y2="150" stroke="#BB99FF" stroke-width="1" opacity="0.6"></line>
+                <line x1="150" y1="290" x2="150" y2="274" stroke="#BB99FF" stroke-width="1" opacity="0.6"></line>
+                <line x1="10" y1="150" x2="26" y2="150" stroke="#BB99FF" stroke-width="1" opacity="0.6"></line>
+                <!-- Cardinal labels -->
+                <text x="150" y="42" text-anchor="middle" fill="#F7EDFF" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5">00:00</text>
+                <text x="256" y="154" text-anchor="middle" fill="#BB99FF" font-family="IBM Plex Mono, monospace" font-size="10">06:00</text>
+                <text x="150" y="266" text-anchor="middle" fill="#BB99FF" font-family="IBM Plex Mono, monospace" font-size="10">12:00</text>
+                <text x="44" y="154" text-anchor="middle" fill="#BB99FF" font-family="IBM Plex Mono, monospace" font-size="10">18:00</text>
+                <!-- Starlight markers -->
+                <circle cx="110" cy="70" r="3" fill="#FFFFFF"></circle>
+                <circle cx="212" cy="84" r="2.5" fill="#FFFFFF"></circle>
+                <circle cx="182" cy="54" r="2" fill="#BB99FF"></circle>
+              </svg>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-time-field text-balance">
+                Night<br>Owl
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-time-accent text-pretty">
+                Your sharpest focus arrived after the rest of the timeline went quiet, with commits clustering deep past midnight.
+              </p>
+            </div>
+
+            <!-- Integrated Window & Commit Distribution -->
+            <div class="flex flex-col gap-sm pt-lg border-t border-time-accent/25">
+              <div class="flex items-center justify-between gap-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-time-accent">DOMINANT WINDOW</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-time-field tabular-nums">22:00 — 03:00</span>
+              </div>
+              <div class="flex items-center justify-between gap-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-time-accent">AFTER-DUSK SHARE</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-time-field tabular-nums">64% (1,182 COMMITS)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- C. LANGUAGE IDENTITY: WHAT YOU SPEAK (Acid Green + Terminal Split Composition) -->
+          <article id="identity-language" data-identity="language" class="lg:col-span-7 flex flex-col border-b border-outline-variant bg-lang-field text-on-lang-field">
+            <!-- Top Acid Green Poster Zone -->
+            <div class="p-lg md:p-3xl flex flex-col justify-between gap-xl flex-1">
+              <div class="flex items-center justify-between gap-md border-b border-on-lang-field/25 pb-md">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-lang-field">WHAT YOU SPEAK</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-lang-field tabular-nums">CHAPTER III // SYNTAX</span>
+              </div>
+
+              <div class="flex flex-col gap-md py-md">
+                <div class="flex items-center gap-md">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-lang-field">PRIMARY DIALECT: TYPESCRIPT</span>
+                </div>
+                <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-lang-field text-balance">
+                  The TypeScript<br>Enthusiast
+                </h2>
+              </div>
+
+              <!-- Integrated Percentage Lockup -->
+              <div class="flex flex-wrap items-center justify-between gap-lg pt-md">
+                <div class="flex items-center gap-md">
+                  <span data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-lang-field tabular-nums">68.4%</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-lang-field">OF TOTAL REPO BYTES</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-lang-field max-w-xs text-pretty">
+                  Strict types, modular interfaces, and 3.30 MB of TypeScript authored across your public repositories.
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Terminal-Inspired Syntax Strip -->
+            <div class="bg-lang-terminal text-on-lang-terminal p-lg md:p-2xl border-t border-on-lang-field/20 flex flex-col gap-lg">
+              <div class="flex items-center justify-between gap-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-lang-accent tabular-nums">$ git-lang --bytes --total=4.82MB</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-lang-terminal tabular-nums">{ TS / RS / PY }</span>
+              </div>
+
+              <!-- Abstract Code Structure & Byte Breakdown (No Progress Bars) -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg pt-sm border-t border-lang-accent/25">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-lang-accent">01 // TypeScript&lt;T&gt;</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-lang-terminal tabular-nums">68.4%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-lang-terminal/75 tabular-nums">3,296 KB</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-lang-accent">02 // Rust::fn</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-lang-terminal tabular-nums">19.2%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-lang-terminal/75 tabular-nums">925 KB</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-lang-accent">03 // Python def</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-lang-terminal tabular-nums">12.4%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-lang-terminal/75 tabular-nums">598 KB</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="bg-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-lg md:px-2xl py-lg flex flex-wrap items-center justify-between gap-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline">
+          CODEWRAPPED 2026 — STATE A: ALL 03 IDENTITIES AVAILABLE
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">
+          NO RANKINGS // NO SCORES
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Populate 26x7 modular contribution matrix in Electric Blue & Cobalt tones
+    (function renderContributionMatrix() {
+      const container = document.getElementById('contrib-matrix');
+      if (!container) return;
+      const cols = 26;
+      const rows = 7;
+      const size = 10;
+      const gap = 3;
+      const palette = ['#0A2E8A', '#1E40AF', '#2563EB', '#60A5FA', '#DBEAFE'];
+
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows; r++) {
+          const inStreak = c >= 7 && c <= 20;
+          const seed = (c * 7 + r * 13) % 11;
+          let colorIdx = 0;
+          if (inStreak) {
+            colorIdx = seed > 7 ? 4 : seed > 3 ? 3 : 2;
+          } else {
+            colorIdx = seed > 8 ? 3 : seed > 4 ? 1 : 0;
+          }
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', String(c * (size + gap)));
+          rect.setAttribute('y', String(r * (size + gap)));
+          rect.setAttribute('width', String(size));
+          rect.setAttribute('height', String(size));
+          rect.setAttribute('fill', palette[colorIdx]);
+          container.appendChild(rect);
+        }
+      }
+    })();
+  </script>
+
+
+</body></html>
