@@ -37,7 +37,14 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
             <ConnectPermissionReveal />
             <p className="connect-permissions__explain">CodeWrapped requests GitHub’s <code>read:user</code> scope for identity and contribution data. Repository details and languages are collected from public repositories; private repository metadata and source code are excluded. Some counts may be partial and are labeled in your recap.</p>
             {error && <p className="connect-error" role="alert">{errorMessage(error)}</p>}
-            {username ? <ProfileConnect profile={username} year={year} /> : <p className="connect-error" role="alert">Add a valid GitHub profile URL on the homepage before connecting.</p>}
+            {username ? (
+              <ProfileConnect profile={username} year={year} />
+            ) : (
+              <div className="connect-permissions__buttons">
+                <p className="connect-error" role="alert">Add a valid GitHub profile URL on the homepage before connecting.</p>
+                <Link className="button button--primary connect-submit" href="/">Start again from homepage →</Link>
+              </div>
+            )}
           </RevealSection>
         </div>
       </main>
