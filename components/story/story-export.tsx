@@ -184,10 +184,8 @@ export function StoryExport({ year, refresh = false }: { year: number; refresh?:
           <Link className="button button--secondary" href={`/recap?year=${payload.story.year}&refresh=1`}>Refresh GitHub data</Link>
           <Link className="button button--quiet" href={`/recap?year=${payload.story.year}`}>Replay story</Link>
         </div>
-        <section className="share-panel" aria-labelledby="share-title">
-          <h2 id="share-title">Share recap</h2>
-          <p>Create a public, read-only story page at this site’s <code>/share/…</code> address. Anyone with the link can view the recap until it expires or you revoke it.</p>
-          {share ? <>
+        {share && (
+          <section className="share-panel" aria-label="Public share link">
             <label htmlFor="share-url">Your public share link</label>
             <input id="share-url" className="text-input" readOnly value={share}/>
             <div className="share-panel__actions">
@@ -196,24 +194,17 @@ export function StoryExport({ year, refresh = false }: { year: number; refresh?:
               <button className="button button--secondary" onClick={shareRecap}>Share recap</button>
               <button className="button button--quiet" onClick={() => void revoke()} disabled={busy}>{busy ? "Revoking…" : "Revoke"}</button>
             </div>
-          </> : <p>The recap stays private until you create a share link.</p>}
-          {notice && <p role="status">{notice}</p>}
-          <section className="saved-shares" aria-labelledby="saved-shares-title">
-            <h3 id="saved-shares-title">Saved share links</h3>
-            {shareListError ? <p role="status">{shareListError}</p> : shareLinks.length ? shareLinks.map((item) => <article key={item.id}>
-              <div><a href={item.url} target="_blank" rel="noreferrer">{item.year} recap ↗</a><small>{item.expired ? "Expired" : item.expiresAt ? `Expires ${new Date(item.expiresAt).toLocaleDateString()}` : "No expiry"}</small></div>
-              <button className="button button--quiet" onClick={() => revoke(item.id)} disabled={busy || item.expired}>{item.expired ? "Expired" : "Revoke"}</button>
-            </article>) : <p>No share links created yet.</p>}
           </section>
-          <details className="account-data-controls">
-            <summary>GitHub connection &amp; data</summary>
-            <p>Disconnecting clears this browser’s session and cached recap. Deleting data also removes every share link for this account.</p>
-            <div className="share-panel__actions">
-              <button className="button button--quiet" onClick={disconnect} disabled={busy}>{busy ? "Working…" : "Disconnect GitHub"}</button>
-              <button className="button button--quiet" onClick={deleteData} disabled={busy}>{busy ? "Working…" : "Delete my data"}</button>
-            </div>
-          </details>
-        </section>
+        )}
+        {notice && <p role="status">{notice}</p>}
+        <details className="account-data-controls">
+          <summary>GitHub connection &amp; data</summary>
+          <p>Disconnecting clears this browser’s session and cached recap. Deleting data also removes every share link for this account.</p>
+          <div className="share-panel__actions">
+            <button className="button button--quiet" onClick={disconnect} disabled={busy}>{busy ? "Working…" : "Disconnect GitHub"}</button>
+            <button className="button button--quiet" onClick={deleteData} disabled={busy}>{busy ? "Working…" : "Delete my data"}</button>
+          </div>
+        </details>
       </RevealSection>
 
       <article className="poster-export__poster" id="live-poster" aria-label="Your CodeWrapped recap poster">
